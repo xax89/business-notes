@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JT 科技學習室｜科技與工程地圖</title>
+<meta name="description" content="從兩個收納箱出發，學會辨識、通訊、機器學習與產品驗證。21 章白話入門，附 RFID、GMM 和動作分段實驗。">
+<meta name="theme-color" content="#235ad5">
+<style>
+:root{color-scheme:light;--bg:#f4f8fe;--paper:#fff;--ink:#132c50;--body:#334969;--mut:#526b8b;--line:#d8e3f2;--blue:#1854c9;--navy:#133775;--tint:#e3eeff;--ice:#f2f7ff;--sky:#6caaec;--grid:#c3d7f2;--mark:#ffe99f;--correct:#086c5c;--err:#ae4218;--shadow:0 5px 18px #204f9310;--serif:'Songti TC','Noto Serif TC','Source Han Serif TC',serif;--top:70px}
+:root.dark{color-scheme:dark;--bg:#0b1526;--paper:#111f35;--ink:#eef4ff;--body:#d0def1;--mut:#adc4e2;--line:#304561;--blue:#91bdff;--navy:#cadfff;--tint:#223f68;--ice:#182b46;--sky:#5594de;--grid:#355275;--mark:#704e13;--correct:#7ee5c9;--err:#ffb093}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--top) + 70px)}body{margin:0;background:var(--bg);color:var(--body);font:16px/1.8 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button,a,select,input[type=range],input[type=checkbox]{cursor:pointer}button{border:none;background:transparent;padding:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button:hover{color:var(--blue)}:focus-visible{outline:3px solid #79aaff;outline-offset:3px}h1,h2,h3,p,figure{margin:0}h1,h2,h3,strong,b{color:var(--ink)}h1,h2,h3{line-height:1.4}h1{font:700 clamp(30px,3.45vw,44px)/1.26 var(--serif);letter-spacing:.02em}h2{font-size:22px}h3{font-size:18px}small,.small{font-size:13px;color:var(--mut);line-height:1.65}.mono,.eyebrow{font:600 12px/1.45 ui-monospace,'SFMono-Regular',monospace;letter-spacing:.06em;color:var(--blue)}.eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.14em;margin-bottom:10px}.eyebrow:before{content:"";width:21px;height:2px;background:currentColor}svg{display:block;max-width:100%}.ic{width:19px;height:19px;flex:none}header{height:var(--top);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}.wrap{max-width:1330px;margin:auto;padding:0 clamp(20px,4vw,65px)}.flex,.row,.actions,.brand,.btn,.iconbtn,.tab,.src{display:flex;align-items:center;gap:10px}.flex{justify-content:space-between}.actions{flex-wrap:wrap}.bar{height:100%;gap:20px}.brand{white-space:nowrap;font-size:19px;letter-spacing:.03em;font-weight:750;color:var(--ink)}.brand svg{width:35px}.brand:hover,.btn:hover,.tab:hover,.src:hover{text-decoration:none}.nav{height:100%;display:flex;gap:clamp(16px,2.6vw,35px)}.tab{position:relative;white-space:nowrap;font-size:15px;color:var(--mut);font-weight:550;height:100%;gap:6px}.tab.active,.tab:hover{color:var(--blue)}.tab.active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor;border-radius:8px}.tools{gap:7px}.iconbtn,.btn,.src{border-radius:9px;font-size:14px;line-height:1.55;min-height:41px;justify-content:center;padding:9px 14px;font-weight:550;background:var(--paper);border:1px solid var(--line);color:var(--navy);gap:7px}.iconbtn{width:40px;padding:0}.iconbtn:hover,.btn:hover,.src:hover,.btn[aria-pressed=true]{background:var(--tint);border-color:var(--sky);color:var(--blue)}.primary,.primary:hover{color:white;background:#2058d2;border-color:#2058d2}.primary:hover{background:#1347b4}.btn[disabled]{opacity:.45;cursor:default}.searchbtn{min-width:153px;justify-content:flex-start;color:var(--mut);background:var(--bg);font-weight:400}.searchbtn kbd{margin-left:auto;line-height:1.3}.intro{padding:38px 0 27px;align-items:flex-end;flex-wrap:wrap;gap:18px}.intro p{margin-top:9px;color:var(--mut);font-size:16px}.homegrid{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(334px,1fr);align-items:start;gap:24px}.surface{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}.homeleft{min-width:0;position:sticky;top:calc(var(--top) + 18px)}.head{padding:19px 23px 15px;gap:12px;flex-wrap:wrap}.head h2{font-size:18px}.link{color:var(--blue);font-size:14px;font-weight:550;text-underline-offset:4px}.link:hover{text-decoration:underline}.board{position:relative;container-type:inline-size;isolation:isolate;border-block:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--tint),transparent 58%),radial-gradient(var(--grid) .8px,transparent 1px) center/16px 16px,var(--ice)}.stage{position:relative;aspect-ratio:1.95;min-height:305px;max-height:435px}.wires{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.node{background:var(--paper);border:1px solid var(--grid);box-shadow:0 3px 0 var(--line),var(--shadow);border-radius:12px;padding:11px 12px;text-align:left;position:absolute;width:29%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;min-height:61px;line-height:1.4}.node b{display:block;font-size:clamp(14px,2.18cqw,17px);font-weight:650}.node small{font-size:clamp(11px,1.8cqw,13px)}.node .ic{width:clamp(21px,4cqw,32px);height:auto;color:var(--blue)}.node:hover,.node[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);background:var(--paper)}.node[aria-pressed=true] b{color:var(--blue)}.core{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:34%;height:auto}.mapfoot{padding:16px 22px;font-size:14px}.mapfoot b{display:block;margin-bottom:3px}.mapfoot a{flex:none}.road{display:flex;gap:18px;flex-wrap:wrap;padding:19px 22px;margin-top:18px;justify-content:space-between;align-items:center}.road p{font-size:14px;margin-top:3px}.road a{font-size:14px}.toc{padding:0 0 12px;overflow:hidden}.toc .head{border-bottom:1px solid var(--line)}.toc h3{font-size:13px;padding:16px 22px 7px;color:var(--mut);font-weight:550}.lesson{display:flex;align-items:center;gap:13px;padding:10px 22px;color:var(--body);font-size:15px;line-height:1.5;min-height:45px}.lesson:hover,.lesson.current{background:var(--ice);text-decoration:none;color:var(--blue)}.lesson .ic{margin-left:auto;color:var(--mut);width:16px}.lesson .ic.ok{color:var(--correct)}.toc .mono{min-width:22px}.progress{background:var(--line);height:5px;border-radius:10px;overflow:hidden}.progress i{height:100%;background:var(--blue);display:block;border-radius:8px}.crumb{padding:20px 0;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.crumb span{color:var(--mut)}.readhero{padding:28px 0 26px}.readhero h1{font-size:clamp(29px,3vw,40px)}.readhero p{font-size:18px;margin:12px 0 17px;max-width:800px}.jumper{position:sticky;top:var(--top);background:var(--paper);z-index:6;border-block:1px solid var(--line);gap:0;display:flex;padding:0 10px;margin-bottom:24px;border-radius:9px;box-shadow:var(--shadow);align-items:center;justify-content:space-around}.jumper a{padding:13px 7px;font-size:14px;color:var(--mut);white-space:nowrap}.jumper a.active{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:26px;align-items:start}.side{position:sticky;top:calc(var(--top) + 75px);padding:20px;display:grid;gap:12px;font-size:14px}.side .lesson{padding:6px 0;min-height:32px;font-size:14px;gap:7px}.side .btn{justify-content:flex-start}.sheet{padding:0 clamp(22px,4.2vw,58px) 16px}.sec{padding:32px 0;border-bottom:1px solid var(--line);line-height:1.95}.sec:last-child{border:0}.sec h2,.sec h3{margin-bottom:13px}.sec p{margin:10px 0;max-width:48em}.sec h3{margin-top:22px}.sec .upper{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.08em;margin-bottom:9px}.lead{font-size:18px;line-height:1.9;color:var(--ink);padding:16px 21px;border-left:3px solid var(--blue);background:var(--ice);border-radius:0 10px 10px 0}.marked{background:var(--mark);color:var(--ink);border-radius:4px}.marking [data-p]{cursor:crosshair}.marking [data-p]:hover{outline:1px dashed var(--blue);outline-offset:3px}.termrow{display:grid;grid-template-columns:minmax(130px,35%) 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding:13px 0;line-height:1.75;font-size:15px}.termname{display:block;text-align:left;color:var(--blue);font-weight:600}.termname small{display:block;font-weight:400}.termname:hover{text-decoration:underline}.note{padding:16px 18px;border-radius:12px;background:var(--ice);margin:15px 0}.choice{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;margin:9px 0;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 15px}.choice:hover,.choice.selected{border-color:var(--blue);background:var(--ice)}.yes,.good{color:var(--correct)}.no{color:var(--err)}.choice.yes{border-color:var(--correct)}.choice.no{border-color:var(--err)}.sources{display:flex;flex-wrap:wrap;gap:9px}.src{font-size:13px;min-height:34px;padding:6px 10px}.src:after{content:'↗'}.switch{padding-top:20px;flex-wrap:wrap}.switch a{max-width:48%;font-size:14px}.form,textarea,select{font-size:16px;background:var(--paper);border:1px solid var(--grid);border-radius:9px;padding:10px 12px;width:100%;max-width:100%}textarea{display:block;min-height:116px;resize:vertical;line-height:1.7}select{width:auto;font-size:14px}label{color:var(--ink)}input{accent-color:var(--blue)}input[type=range]{display:block;width:100%;margin:10px 0}.filter{margin:12px 0 20px;gap:7px}.filter .btn{min-height:35px;padding:6px 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}.pad{padding:22px}.pad p{margin:9px 0 13px}.pad h3,.pad h2{margin-bottom:7px}.foot{padding-top:38px;padding-bottom:36px;font-size:13px;color:var(--mut);flex-wrap:wrap}.lab{padding:18px;border:1px solid var(--grid);background:var(--ice);border-radius:13px}.lab figcaption{font-size:13px;color:var(--mut)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.lab label{font-size:14px;font-weight:500}.result{background:var(--paper);padding:12px 15px;margin-top:12px;border-radius:9px;line-height:1.7}.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}.timeline button{padding:9px 0;height:100%;border-radius:7px;border:1px solid var(--line);background:var(--paper);font-size:13px}.timeline button span{display:block;color:var(--blue);font-size:16px}.timeline button[aria-pressed=true]{border-color:var(--blue);background:var(--tint)}.track{display:flex;gap:3px;margin:10px 0}.track span{display:grid;place-items:center;font-size:13px;color:white;min-width:0;border-radius:4px;min-height:37px}.pill{padding:4px 10px;font-size:13px;background:var(--tint);border-radius:6px;color:var(--blue)}.inline{display:inline-flex;align-items:center;gap:5px}dialog{width:min(615px,94vw);color:var(--body);background:var(--paper);max-height:82dvh;border-radius:17px;border:1px solid var(--line);padding:20px 23px;box-shadow:0 24px 64px #12224133}dialog::backdrop{background:#091e415c;backdrop-filter:blur(3px)}.hit{display:block;padding:11px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}.hit small{display:block}.hit:hover{background:var(--ice);text-decoration:none}#toast{position:fixed;inset:auto 15px 16px;margin:auto;background:var(--ink);color:var(--paper);border-radius:10px;width:fit-content;padding:9px 18px;z-index:20;max-width:94vw}.text{white-space:pre-wrap}.sr{position:absolute;left:-9999px}.sr:focus{left:10px;top:8px;background:var(--paper);padding:8px;z-index:30}.rule{border:0;border-top:1px solid var(--line);width:100%;margin:9px 0}.learn{margin-top:20px}.learn select{min-width:130px}.cardtop{align-items:start}
+@container(max-width:560px){.node{padding:7px;gap:6px;width:30%;min-height:56px}.node b{font-size:13px}.node small{font-size:11px}.node .ic{width:18px}.stage{min-height:277px}}
+@container(max-width:452px){.node .ic{display:none}.node{justify-content:center;text-align:center;padding:6px 1px;width:31%}.node b{font-size:12px}.node small{font-size:10px}.core{width:31%}.stage{min-height:245px}}
+@media(max-height:780px){.homeleft{position:static}}
+@media(max-width:1060px){.nav{gap:16px}.searchbtn{min-width:0;width:41px;justify-content:center;padding:0}.searchbtn span,.searchbtn kbd{display:none}.wrap{padding-inline:24px}.homegrid{gap:16px;grid-template-columns:minmax(0,1.45fr) minmax(303px,1fr)}.layout{grid-template-columns:minmax(0,1fr) 230px;gap:16px}.node{gap:5px}.road{gap:8px}.head{padding:17px 18px}.lesson{padding-inline:18px}}
+@media(max-width:840px){:root{--top:100px}.wrap{padding-inline:17px}.bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:55px 45px;gap:0}.nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:4px}.tab{font-size:14px}.brand{font-size:18px}.brand svg{width:29px}.tools{grid-column:2;grid-row:1}.tools button{min-height:36px;width:36px}.layout{display:block}.side{display:none}.intro{padding:26px 0 22px;gap:15px}.intro p{font-size:15px}.homegrid{grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr)}.homeleft{position:static}.mapfoot{flex-wrap:wrap;gap:5px;padding:15px}.jumper{overflow:auto;justify-content:flex-start;gap:10px}.jumper a{padding:12px 5px}.sec{padding:25px 0}.readhero{padding:12px 0 20px}.learn{gap:10px}.sheet{padding-inline:20px}}
+@media(max-width:700px){.homegrid{display:flex;flex-direction:column}.homeleft,.toc{width:100%}.road{padding:15px;gap:10px;margin-top:12px}.road p{display:none}.road h3{font-size:16px}.road .btn{padding:6px 10px;min-height:36px}.head h2{font-size:17px}.head{padding:13px 15px}.tab .ic{display:none}.nav{justify-content:space-around}.intro .actions .btn{padding:8px 12px}.jumper{padding:0 3px;justify-content:space-between;gap:2px}.jumper a{font-size:13px;padding-inline:3px}.termrow{grid-template-columns:1fr;gap:4px}.termname small{display:inline;margin-left:6px}.lab{padding:13px}.pair{grid-template-columns:1fr;gap:8px}.pad{padding:17px}.readhero p{font-size:16px}.crumb{padding:15px 0}.lead{font-size:16px;padding:12px 14px}.intro{padding-top:22px}.sheet{padding-inline:16px}.switch{display:grid}.switch a{max-width:100%}.foot{gap:10px}.sec h2{font-size:20px}.track span{font-size:11px}.timeline{gap:3px}.mapfoot b{margin:0}}
+@media(max-width:380px){.wrap{padding-inline:10px}.tab{font-size:13px}.jumper a{font-size:12px}.lab{padding:9px}.timeline button{font-size:11px}.node b{letter-spacing:-.03em}}
+@media print{header,.jumper,.side,.tools,.switch,.foot,.actions,.iconbtn,#toast{display:none!important}.layout{display:block}.sheet{padding:0;border:none;box-shadow:none}.sec{break-inside:avoid}body{background:white;color:#111}}
+</style></head>
+<body>
+<a class="sr" href="#content" onclick="document.querySelector('main').focus();return false">跳到主要內容</a>
+<header><div class="wrap flex bar"><a href="#home" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 25 20 15 38 25 20 35Z" fill="#103e9e"/><path d="M2 19 20 9 38 19 20 29Z" fill="#7cb5ff" stroke="var(--paper)" stroke-width="1.5"/><path d="M2 13 20 3 38 13 20 23Z" fill="#205de1" stroke="var(--paper)" stroke-width="1.5"/><path d="m13 13 7 4 8-5" stroke="white" fill="none" stroke-width="2"/></svg>JT 科技學習室</a><nav class="nav" aria-label="主要導覽"></nav><div class="row tools"></div></div></header>
+<main class="wrap" id="content" tabindex="-1" style="outline:none"></main>
+<footer class="wrap flex foot"><span>JT 科技學習室　·　教材更新 2026.12.16</span><div class="row"><a href="#sources">來源與更新</a>　<a href="https://xax89.github.io/business-notes/">商管筆記 ↗</a></div></footer>
+<dialog id="dlg"><div class="flex" style="margin-bottom:14px"><h2 id="dialogTitle"></h2><button id="close" class="iconbtn" aria-label="關閉">✕</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>本教材需要啟用 JavaScript 才能顯示和操作。</noscript>
+<!-- 更新方式：每章 7 行。代碼需固定以銜接個人筆記。依序為代碼|短名|問題|領域|來源、導讀、兩行段落標題|本文、術語~英文~釋義（全形分號間隔）、任務|做法、題目|三選項|正解索引（0 起）|解析。 -->
+<script type="text/plain" id="curriculum">
+intro|科技與工程概論|一件外套換了箱，手機怎麼知道？|0|cs,iot
+把衣服從 A 箱移到 B 箱，使用者只做一個動作，背後卻要完成辨識、傳輸、判斷和顯示。先追一筆資料，就能看出各領域如何接手。
+從需求倒著找技術|想找的是「這件黑外套」，需要一個不會跟同款外套撞號的身分。想知道「先開哪一箱」，還需要位置證據。想知道「現在還在嗎」，又多了時間與設備狀態。三個問句分別決定系統要留下哪些資料。
+聽到新名詞，先問它扮演什麼角色|電機工程研究如何把電波變成可讀訊號，資訊工程讓資料能儲存、傳遞與計算。統計模型能描述訊號的不確定性，工業工程則幫你驗證整套流程有沒有省時。這些分工可以重疊。把「領域、技術、模型、產品」分開，就知道哪些值得放在一起比較。
+工程領域~Engineering field~一整群問題和解法，例如通訊工程；感測器~Sensor~把溫度、光或動作等現象變成可記錄的量；模型~Model~保留與問題相關的規律，用來解釋或預測；產品~Product~讓特定使用者完成一件事的整套工具與服務
+畫出一筆衣標資料的旅程|在紙上畫出「衣標 → 讀取器 → 主機 → 手機」。在每個箭頭旁寫它傳了什麼，再圈出哪一步第一次出現「推測在 B 箱」。
+App 顯示 B 箱，找不到外套。第一步要看什麼？|換一個更大的 AI 模型|對照衣標編號、讀取時間、讀頭和判斷紀錄|只檢查字體是否夠大|1|先還原是哪一層出錯。沒讀到、送錯資料與判錯箱，需要不同的修正方法。
+math|向量、矩陣與變化|兩個讀頭的數字，怎麼畫成一個點？|1|linear
+一個數字能表示一次讀取的強度。把同一時間 A、B 兩個讀頭的數值照固定順序排好，就得到一個向量。
+把一次觀測放到平面上|用 10 輪裡讀到的次數作例子。橫軸記 A，縱軸記 B。向量（8，2）靠右下方，（2，8）靠左上方。如果把順序弄反，同一件衣服的判斷就可能反過來。
+把多次觀測排成矩陣|每列是一段時間，每欄是一個讀頭，三次觀測得到 3 列 2 欄。接著定義一個簡單函數，將兩欄相減。（8，2）變成 6，（5，5）變成 0。（1，1）也得到 0，提醒你壓縮資料有代價。
+向量~Vector~依固定順序排列的一組數值；矩陣~Matrix~按列與欄排列、可以運算的數值表；函數~Function~每組允許的輸入對應一個輸出；導數~Derivative~輸入在某點微調時，輸出的局部變化率
+定義資料欄位|寫下（9，8）、（2，1）、（0，0）各自的差和總次數。用這兩個量解釋為什麼雙側都強和雙側都弱要分開處理。
+只保留 A 減 B，哪兩筆會變得完全一樣？|（9，8）與（2，1）|（8，1）與（1，8）|（0，0）與（1，0）|0|第一組的差都是 1，但總讀取次數相差很大。還要知道每一側是否完成同樣多輪掃描。
+stats|機率與統計|平均讀取次數一樣，為什麼表現不同？|1|stats,gmm
+兩種配置平均每十輪都讀到六次。一種每次穩定讀到六次，另一種有時全讀到，有時幾乎沒反應。使用者感受到的可靠度會不同。
+中心和分散要一起看|甲的三次紀錄是 6、6、6，乙是 2、6、10。平均都是 6，但乙的數字離中心更遠。變異數把差距平方後彙整，標準差再開根號，單位就回到「次」。只有三次仍不足以判斷長期品質。
+機率的方向要看清楚|假設衣服在 A 時，A 讀頭有九成機會讀到。現在 A 有讀到，衣服在 A 的機率也是九成嗎？還要知道衣服原本多常在 A，以及放在 B 時 A 多常串讀。這就是貝氏推論要補上的兩塊資訊。
+平均數~Mean~總和除以筆數，容易受極端值影響；標準差~Standard deviation~描述觀測離平均的分散程度；常態分配~Gaussian distribution~由中心和寬窄決定的對稱鐘形分布，並非所有資料都符合；共變異數~Covariance~兩個變數相對各自平均值一起變動的方向與程度；條件機率~Conditional probability~只在特定條件成立的情況下計算機率
+把分母寫出來|已知 A、B 各放 10 次。A 讀頭在真 A 時讀到 9 次，真 B 時也讀到 3 次。在這 12 次讀到的紀錄中，有 9 次真的在 A。
+上述資料中，看到 A 有讀到，真實在 A 的比例？|90%|60%|75%|2|分母是所有 A 讀頭有讀到的 12 次，9 ÷ 12 為 75%。90% 使用的是「真實在 A」的 10 次。
+computer|電腦如何運作|讀頭有反應，為什麼手機還在等？|2|cs
+把整台電腦想成一張工作桌。桌上的材料隨手可拿，櫃子裡能長久存放，處理器則按程式一步步做事。
+從設備一路追到畫面|讀取器先把衣標編號送進主機記憶體。處理器依規則整理紀錄，資料庫再把結果寫入儲存裝置。手機查詢時，由服務程式取出結果。任何一段排隊，都可能讓畫面變慢。
+先量時間再加硬體|假設等掃描要 4 秒、傳送 1 秒、判箱 0.1 秒，依序完成共 5.1 秒。即使判箱加速十倍，總時間仍是 5.01 秒。先調查等掃描的原因，會比直接換顯示卡更有幫助。
+中央處理器~CPU~執行一般程式、流程控制與計算；圖形處理器~GPU~擅長大量相似的平行計算，例如影像矩陣運算；記憶體~RAM~程式運作時的工作區，通常斷電後資料消失；儲存裝置~Storage~讓已寫入的資料在關機後仍可保存；作業系統~Operating system~分配運算資源並管理檔案與設備
+做一張延遲表|記錄衣服放妥、首次讀到、主機收到、手機顯示四個時間點。跨裝置比較前，先確認時鐘有對齊。
+重開機後想知道昨天最後讀到哪件衣服，靠什麼？|只放在 RAM 的變數|已寫入磁碟的觀測紀錄|更快的 GPU|1|需要持久保存與時間戳記。運算速度無法找回沒存下來的紀錄。
+software|程式與軟體工程|怎麼讓兩位工程師對「找不到」有相同理解？|2|python,cs
+一條口頭需求會留下很多空白。程式設計先把輸入、條件、輸出和例外寫清楚，讓機器在同一情境下做出可預期的反應。
+用白話寫出第一個演算法|先問兩台讀頭都有回報嗎？如果有一側離線，顯示「設備異常」。兩側正常才比較讀取結果。兩邊都有強烈訊號，就顯示「待確認」。順序很重要，離線不能直接當成沒讀到。
+前後端怎麼約定|App 傳衣物編號，後端回傳位置、觀測時間和狀態。外套已建檔但很久沒讀到，應回傳最後紀錄。編號從未建檔，才提示新增。工程師可用 Python 實作規則，用 Git 留下每次修改原因。
+演算法~Algorithm~把輸入轉成結果的一組明確步驟；程式介面~API~軟體之間約定如何提問與回覆；版本控制~Git~記錄檔案改動，便於比較、協作和回復；單元測試~Unit test~對一小段邏輯輸入已知情況，檢查回傳是否符合預期
+寫三個驗收句|用「假設⋯⋯當⋯⋯應該⋯⋯」描述正常換箱、讀頭失聯、兩側串讀。把它們交給另一個人，看看答案是否一致。
+B 讀頭離線，A 讀頭有紀錄，畫面怎麼呈現？|提醒 B 離線並顯示最近觀測|保證現在就在 A|刪除 B 箱清冊|0|缺少 B 的資訊時，先讓使用者知道判斷依據不完整，既有紀錄仍有價值。
+data|資料庫與資料工程|同一件衣服讀了 40 次，庫存要加 40 嗎？|2|sqlite,cs
+衣服是一個物件，讀到它是一次事件。資料庫得讓這兩種東西分開，才不會把讀取次數誤當庫存數量。
+把清冊、觀測、推論拆開|清冊存一件外套的編號與名稱。觀測表一筆記一個讀頭在某時刻讀到的標籤。推論結果另存箱位、規則版本與判斷時間。這樣，明天換了規則還能拿昨天的資料重算。
+斷線重傳怎麼處理|一個事件先在裝置端取得固定的事件編號。網路不穩而重送時，主機認出已收過同一事件，就不再計一次。但同一衣標在下一輪被真正讀到，仍應保留新事件。接收時間和發生時間也要分開。
+資料庫~Database~有組織地保存和查詢紀錄的系統；主鍵~Primary key~一張表內唯一識別一列的欄位或欄位組合；查詢語言~SQL~用條件、排序與彙總向關聯式資料庫提問；SQLite~Embedded database~可在裝置內直接操作資料檔的資料庫引擎；雲端~Cloud computing~透過網路使用遠端的運算或儲存資源
+做一份可重播紀錄|試算表先設事件編號、衣標、讀頭、輪次、發生時間、收到時間。刻意重複一列，再測試是否還能算出正確輪數。
+昨天斷線的紀錄今天才補到，怎麼避免舊資料蓋掉新位置？|按主機收到的先後，最後一筆永遠優先|把舊資料全部丟掉|保留事件時間與序號，先確認順序再更新|2|重傳會打亂抵達順序。可靠的事件時間、裝置序號及時鐘檢查能協助還原。
+circuits|電子電路與感測器|一個讀頭怎麼把現場狀況變成數字？|3|circuit,signals
+感測器處理物理世界，控制板處理數字。兩者之間還包含供電、電路及訊號轉換。能插上相同形狀的接頭，仍要確認兩邊能否互相理解。
+用感光燈理解電路|環境變暗時，感光元件的電性跟著改變。電路把變化轉成電壓，轉換器再取樣成數字。程式把數字和門檻比較，才決定要不要開燈。數字變大代表更亮或更暗，取決於電路設計。
+看懂規格表的四行字|電壓看工作條件，電流看裝置需要多少供應能力，介面看雙方怎麼傳資料，通訊格式則告訴你哪些位元組構成一筆紀錄。讀頭若已經輸出數位編號，主機通常直接解析那串資料。
+電壓~Voltage~兩點間每單位電荷的能量差，單位為伏特；電流~Current~單位時間通過的電荷量，單位為安培；電阻~Resistance~描述元件對電流的阻礙程度，單位為歐姆；類比數位轉換~ADC~把一段連續變動的訊號取樣並量化；微控制器~MCU~把處理器、記憶體和周邊介面整合在晶片上的小型控制核心
+練習讀規格|找一份控制板規格表，用不同顏色圈出供電、訊號電壓、資料介面和軟體範例。找不到的欄位先標待查。
+感測值從 100 變成 200，亮度一定變兩倍嗎？|一定|要先知道感測值與亮度如何對應|只要讀第二次就知道|1|感測器輸出可能有偏移、非線性或上限，需用已知亮度校正。
+chip|半導體與晶片|為什麼衣標裡能藏著一顆晶片？|3|asml,rfid
+在同一小片材料上製作大量微小電路，就能讓標籤保存編號、處理讀取器指令，再配合天線回覆。衣標的尺寸和成本還受天線、封裝及布料影響。
+從設計到封裝|設計者先決定電路要完成哪些功能。晶圓廠反覆用微影、沉積、蝕刻等製程形成結構與連線。一片晶圓上可有許多晶粒，經測試與切割後，再依需求封裝或直接與其他元件接合。
+從零件回到使用情境|標籤上的晶片負責識別與通訊邏輯，天線負責耦合電波，耐洗結構保護接點。若要評估洗後讀取能力，就得測整枚布標在衣服上的表現。單看晶片規格，無法推知縫製方向或折疊的影響。
+電晶體~Transistor~可透過訊號控制電流，是數位邏輯的重要元件；晶圓~Wafer~同時製造許多晶粒的薄片基材；微影~Lithography~把精細圖案轉移到感光材料的製程；封裝~Packaging~提供晶片保護和外部電氣連接；良率~Yield~在指定製程與條件下通過檢驗的比例
+做一張失效對照表|把「晶片故障、天線接點斷裂、標籤方向不佳、讀頭失聯」各配一個可區分的觀察。先拿同一讀頭試一枚已知正常的標籤。
+洗後某一件衣服讀不到，第一個比較對象是？|另一家工廠的晶圓產量|手機電池容量|同一讀頭、同一位置的正常標籤|2|先固定環境和讀頭，只變更標籤，有助於縮小可能原因。
+radio|通訊與訊號處理|為何較遠的讀頭反而收到更強的訊號？|3|signals,range
+無線電波可以沿不同路徑抵達天線。牆面、架子、人體和衣物都可能改變接收結果。只靠一個強度數字，很難穩定換算成距離。
+用水波想像訊號重疊|水波碰到邊緣反射，兩道波疊在一起可能變高或變低。無線電的多路徑效應也會讓接收強度起伏。稍微旋轉標籤、移動箱子或換天線方向，都可能改變結果。
+取樣、濾波和延遲的交換|每秒看一次，連續三次一致才更新，可排除一次短暫跳動。代價是換箱後可能要多等幾秒。若每次都穩定讀到隔壁箱，拉長時間也無法解決固定偏差，要回頭檢查感應範圍。
+頻率~Frequency~一秒內振動幾次，單位為赫茲；天線~Antenna~讓電路中的訊號與空間中的電磁波互相轉換；接收訊號強度~RSSI~裝置報告的接收強度指標，跨型號比較要先校正；多路徑~Multipath~同一訊號經不同路徑抵達並相互疊加；濾波~Filtering~保留關心的變化並減少干擾，可能帶來延遲
+把串讀和漏讀分開量|先把衣服固定在 A 箱，連續記錄 10 輪。A 沒讀到算漏讀，B 讀到算串讀。換角度再測一組，其他條件維持一致。
+衣服完全沒移動，B 偶爾更強，可以直接判定換箱嗎？|不行，先檢查反射、方向及多輪紀錄|可以，越強一定越近|兩個讀頭一定壞了|0|強度會受到環境影響。必須用已知位置校正，再評估判斷規則。
+rfid|RFID、NFC 與定位|用手機碰箱子，能知道衣服真的在裡面嗎？|3|rfid,range,nfc,ble,uwb
+碰箱貼可以開啟該箱的清單。想讓衣物換箱後自己更新清單，還得逐件辨識、記錄讀取時間，並驗證讀取範圍是否真的對應箱位。
+一件衣服，一個身分|常見被動式 UHF 標籤從讀取器送出的電波取得能量，並改變反射訊號來回答。讀取器可以在一段盤點時間內辨認多個標籤。先把唯一編號綁到外套照片，再把每次讀到的編號、天線和時間留存。同款衣服也能分開追蹤。
+先區分辨識、接近與定位|NFC 近距離感應適合主動碰一下。想批次盤點時可評估 UHF。想知道物品在房間哪個方向或幾公尺外，還要另外評估測距設備與基礎設施。室外衛星定位很難直接回答是哪個抽屜。問清楚所需精度，才知道該測哪一種技術。
+無線射頻辨識~RFID~用無線電辨認標籤的技術家族，涵蓋不同頻段；超高頻標籤~UHF RFID~適合測試批次讀取，仍需處理遮擋和跨區串讀；近場通訊~NFC~相容手機近距離讀取箱號，可開啟對應清單；低功耗藍牙~BLE~可由帶電裝置廣播，常用於接近感測；超寬頻~UWB~可用訊號飛行時間測距，雙方需有相容設備；電子產品碼~EPC~可寫入標籤的識別碼，單件追蹤需確保唯一
+先測單箱，再買第二套|十件衣物先各自建檔，依序測單件、整疊、旋轉與箱外。能分清箱內外後再加 B 箱。每次記下實際位置，避免拿系統自己的推測當答案。
+手機碰 A 箱後列出黑外套，這直接證明什麼？|今天一定讀到了這件衣服|成功辨識 A 箱並取得清單|外套一定沒有移動|1|箱貼只提供箱子的身分。清單可能來自舊紀錄，要另查衣標最近一次觀測的時間和來源。
+iot|物聯網與嵌入式系統|家裡斷網，系統還能找衣服嗎？|3|iot,sqlite
+物聯網把現場裝置、網路和應用程式串起來。先區分「家中 Wi-Fi 還能連但沒有外網」與「讀頭根本沒連到主機」，兩者的處理方式不同。
+資料走了哪條路|讀頭送出標籤編號，控制板整理成事件，經家庭網路交給常開主機。主機寫進資料庫、判斷箱位，再把最近可信的結果傳給手機。若這些都在家中完成，外部網際網路暫停時，區域網路仍可能運作。
+沒有事件也要能看見設備|若設備定期回報自己還在線，就能分辨「讀頭正常但沒讀到」和「讀頭已停機」。斷線期間可先緩存，恢復後再補傳。在 App 上保留最後觀測時間，讓人知道資訊有多新。
+物聯網~IoT~連接裝置、資料與應用的系統；嵌入式系統~Embedded system~放在產品內執行特定工作的電腦系統；韌體~Firmware~在裝置上執行、直接管理硬體的程式；邊緣運算~Edge computing~靠近資料來源處理資料，降低外網依賴；訊息佇列遙測傳輸~MQTT~透過訊息代理依主題發布與訂閱訊息的協定
+設計離線畫面|畫出「剛讀到」、「只剩最後一次紀錄」、「設備離線」三種畫面。請朋友指出哪一種資訊可以拿來決定先開哪箱。
+兩分鐘沒有讀到標籤，該先查什麼？|衣服一定已拿走|馬上判斷所有箱子空了|檢查設備是否在線、盤點是否成功|2|沒收到任何資料，可能是設備異常。需要獨立於標籤讀取的狀態回報。
+ai|人工智慧全貌|電腦視覺、ML 和 RFID 到底怎麼分？|4|ml,vision,rfid
+聽到一串縮寫，先問它在談研究領域、學習方法、資料來源，還是產品功能。把不同層次拆開，比背一整張名詞表更有用。
+三種問題，三張地圖|從學科看，人工智慧包含機器學習，深度學習又是機器學習的一支。從任務看，電腦視覺研究如何理解影像，可以用幾何、規則或深度學習。從硬體看，相機和 RFID 讀頭提供不同線索，兩者都能搭配 AI，也都能單獨使用。
+一個需求可以有多種解法|要讓手機找出黑色衣服，可以先讓使用者輸入顏色，或用圖片分類模型自動填寫。前者需要人力，後者需要影像和驗證。若使用者只想辨認已貼標的特定衣物，查編號更直接。
+人工智慧~AI~研究如何讓機器推理、感知、規劃或學習；機器學習~ML~讓模型從例子與資料中學習規律；深度學習~DL~用多層神經網路學習資料表示；電腦視覺~Computer vision~從圖片或影片理解物體、位置及場景；規則系統~Rule-based system~用人先寫好的條件判斷情況
+用一句話說清技術選型|填入「我用＿＿取得資料，用＿＿處理，想幫＿＿完成＿＿」。寫一版不用機器學習的方案，再寫一版有用的，說出後者多解決了什麼。
+同事問應該選 RFID 還是機器學習，先釐清哪一點？|是要取得身分資訊，還是從資料推估狀態？|比較兩者哪一個比較新|比較縮寫長度|0|RFID 可以提供資料，模型可再分析資料。兩者在系統裡能接力工作。
+ml|機器學習與模型評估|一個號稱九成準的模型，好用嗎？|4|ml,cluster
+先問它猜的是什麼、答案怎麼取得、測試資料有沒有出現在訓練過程中。九成這個數字只有在比較條件相同時才有意義。
+從輸出決定任務|猜 A 或 B 是分類，預測找衣要幾秒是迴歸，想先看看訊號自然形成幾群則是分群。若有真實箱位，可用決策樹學一連串條件。隨機森林彙整多棵樹，XGBoost 則讓後續樹逐步修正先前的誤差。
+讓測試接近明天的使用情況|一次放衣產生 100 筆相似讀數，隨機拆成兩半容易高估效果。先按整次換箱、日期或衣服分組。訓練資料拿來學，驗證資料調門檻，最後留一批沒碰過的情境測試。想推廣到新衣服，就要保留新衣服來測。
+監督式學習~Supervised learning~用帶正確答案的例子學分類或數值預測；非監督式學習~Unsupervised learning~從未標答案的資料探索結構，例如分群；半監督式學習~Semi-supervised learning~結合少量已標記與大量未標記資料；自監督學習~Self-supervised learning~從資料本身構造學習目標，例如預測被遮住的部分；強化學習~Reinforcement learning~根據行動後累積的獎勵學策略；過度擬合~Overfitting~訓練例子表現很好，換新情境卻失準
+建立最簡單的比較基準|100 次放置中有 90 次在 A。永遠猜 A 就有 90% 正確率。把每個箱子的答對數、判錯數和待確認數分開列，看看模型究竟幫到了誰。
+要知道下週換箱時是否好用，怎樣留測試集最可靠？|拿同一疊衣服相鄰兩秒當訓練和測試|保留另一天完整的換箱事件做最後驗收|把訓練資料再跑一次|1|完整保留新一天的情境，可降低相鄰資料重複造成的高估。仍要確認兩箱和困難情境都有覆蓋。
+gmm|從高斯分配到 GMM、HMM|兩種訊號混在一起，怎麼知道是哪一群？|4|gmm,hmm,cluster,tapas
+想像顧客有兩種常見的到店時間。只算平均，可能剛好落在生意冷清的時段。用幾條鐘形曲線按比例相加，能保留不同模式，這就是高斯混合模型的直覺。
+先看鐘形，再看重疊|每個高斯成分都有中心、分散程度和占比。曲線重疊時，GMM 會算這一筆資料由各成分產生的相對可能性，叫做軟分群。若同時看兩個讀頭，就能把一維曲線想成平面上有方向和寬窄的橢圓。成分數也不一定等於肉眼看見的峰數。
+分群、預測和順序各解一題|K-means 看離哪個中心近。GMM 看各個分布有多能解釋這次觀測。GMR 給定部分變數來預測另一部分。HMM 再利用前後狀態的轉移機率，估計一段時間內看不見的狀態。可以讓每個狀態使用一個 GMM 描述觀測，但兩種模型也能分開用。
+高斯混合模型~GMM · Gaussian mixture model~多個高斯分布按權重相加，描述整體資料；期望最大化~EM · Expectation maximization~反覆估計每筆資料的歸屬機率，再用機率更新中心、形狀與比例；高斯混合迴歸~GMR · Gaussian mixture regression~從聯合分布中推估給定輸入時的輸出，例如特定時間的夾爪位置；隱藏式馬可夫模型~HMM · Hidden Markov model~用觀測與狀態轉移推估隱藏狀態序列；K 平均分群~K-means~通常把每筆觀測分給最近的中心，反覆更新中心；密度分群~DBSCAN~將密集相鄰的點組成群，稀疏的點可視為雜訊
+拆穿一個看似漂亮的結果|假設兩群分得非常開，卻發現一群都是衣標朝上，另一群朝下。請設計 A、B 箱各測朝上、朝下的四種條件，檢查是不是方向而非箱位在主導訊號。
+GMM 的第一個成分歸屬機率是 95%，能直接在手機寫「95% 在 A 箱」嗎？|可以，只要有兩個箱子|可以，只要看起來像鐘形|先核對成分與真實箱位的關係並驗證機率|2|模型給的是成分歸屬機率。就算成分與箱位相關，還需在新資料上檢查機率是否可靠。
+dl|深度學習與神經網路|如何讓電腦自己找照片中的線索？|4|network,llm
+手寫規則時，工程師可能先指定找袖子、拉鍊或衣領。深度學習讓多層計算一起調整，試著找到對任務有幫助的表示。
+預測一次，學習一次|模型先猜照片是外套的機率，再拿標準答案計算損失，也就是這次猜得多差。反向傳播算出各個參數對損失的影響，最佳化方法據此調整參數。把模型拿來辨識新照片則叫推論。
+架構會改變資訊怎麼流動|CNN 讓同一組小濾鏡掃過照片不同位置。RNN 依序帶著先前紀錄往下讀，LSTM 多了管理記憶的機制。Transformer 透過注意力讓不同位置互相比對。實際選擇還要看資料量、部署裝置和延遲。
+神經網路~Neural network~用一層層帶有可調參數的計算建立輸入到輸出的關係；卷積網路~CNN~重複使用局部濾鏡，常用於影像；循環網路~RNN~依序更新內部狀態，處理連續資料；長短期記憶~LSTM~使用閘門控制資訊保留與更新的一種循環網路；注意力機制~Attention~依內容調整不同位置的資訊權重；轉換器架構~Transformer~以注意力等模組組成，可處理文字、影像及其他資料
+設計一個背景測試|如果訓練照裡所有外套都掛在木衣架上，所有襯衫都掛在白衣架上，請交換衣架再拍一次。觀察模型猜的是衣服還是背景。
+換背景後準確率大幅下降，該優先做什麼？|檢查訓練資料中背景和答案的關聯|立刻增加一倍模型大小|只保留猜對的樣本|0|模型可能學到了背景這條捷徑。先補不同背景的交叉樣本，對照測試再決定是否換模型。
+vision|電腦視覺與影像辨識|相機找到黑外套，能分出是哪一件嗎？|5|vision,tapas
+知道照片裡有外套、指出它在哪、畫出它的輪廓、辨認是不是上次那一件，是四種不同的工作。每種工作都需要相應的驗收方法。
+先看答案要長什麼樣子|只要一個類別可以做分類。想框出多件衣服可用物件偵測，例如 YOLO 系列。需要沿著衣服輪廓去背可用影像分割，例如 SAM。OpenCV 是處理影像的工具庫，能協助讀取照片、縮放與量測。
+同款外套的難題|視覺編碼器能把局部圖案轉成一串可比較的數字。DINO 能幫助比對跨畫面的相似特徵。若兩件外套外觀完全相同，照片未必有足夠線索，這時可用 RFID 確認個體，照片負責讓使用者看懂。
+影像分類~Image classification~為整張照片預測類別；物件偵測~Object detection~以方框等方式標出物體與類別；影像分割~Segmentation~逐像素指出物體區域；物件追蹤~Tracking~在連續畫面維持物體對應；重新識別~Re-identification~物體消失再出現後重新比對身分；視覺編碼器~Visual encoder · DINO~把影像轉成可比對的特徵，DINO 是可用來學習這些特徵的方法之一
+定義照片功能的答案|拍一張含兩件外套的照片。分別寫一個分類答案、畫兩個偵測框、描其中一件的輪廓。再問哪一種足以完成搜尋？
+想留下袖口和衣領的精細邊界，最符合哪項任務？|整張分類|像素級分割|只回報物件數目|1|分割提供每個像素所屬的區域。只畫方框會連背景一起保留。
+gen|生成式 AI 與知識檢索|問「我的外套在哪」，誰來提供事實？|4|llm,sqlite
+語言模型擅長把一句口語問題整理成條件。要回答真實位置，需要另外查清冊和最近的觀測。這樣才能把「我記得」和「系統有證據」分清楚。
+一句話如何變成查詢|「昨天穿的黑色外套」包含顏色、類別和時間。若資料庫只記位置，沒有穿著紀錄，就應該先顯示兩件候選照片讓人選擇。語言模型很難憑空知道昨天穿了哪件。
+讓回答有可追查的根據|查操作手冊時，可以先取回最相關段落再交給模型整理，這是 RAG 的典型做法。查即時狀態時，可以用指定工具查精確欄位。顯示原始時間、來源和「待確認」，讓人能檢查答案。單純查箱號時，固定文字模板也能完成。
+大型語言模型~LLM~從大量語言資料學習，在上下文中預測接續內容；向量表示~Embedding~將文字或影像轉成便於比對的數字向量；檢索增強生成~RAG~先取回相關資料，再以這些資料輔助生成回答；代理程式~Agent~依任務與回饋選擇後續行動或呼叫工具的系統；多模態~Multimodal~同時處理文字、影像或聲音等不同形式的資訊
+寫三條回答規則|各寫一句「剛讀到」、「昨天最後讀到」、「有兩件同名物品」的回覆。要求附時間，資料不夠就說明缺了什麼。
+系統只有昨天的紀錄，哪一句最可靠？|現在一定在 B|你今天沒穿|昨晚最後在 B 附近讀到，現在尚未確認|2|觀測的時效是證據的一部分。自然流暢的文字無法使昨天的資訊自動更新。
+robot|機器人、控制與模仿學習|為什麼不能直接平均五次抓杯子的動作？|5|tapas,robot
+同樣是第三秒，第一次示範已經抓起杯子，第二次還在接近。若直接平均位置，可能得到一個從沒人做過、也抓不到杯子的動作。
+先看懂論文的圖 3|在 TAPAS-GMM 的圖 3 裡，橫軸是標準化時間，縱軸是位置。紅、綠、藍代表 x、y、z 三個座標方向。原圖左邊把尚未對齊的示範疊在一起，右邊按技能切開、重新對齊。橢圓呈現高斯成分在投影中的分散和方向，虛線標出分段。
+再順著圖 4 走一次|研究先從動作幅度接近零等線索找分段，再用 DINO 等視覺特徵找候選關鍵點。靠近杯子時，從杯子看夾爪的位置可能最一致。放下時，改從目的地看可能更穩。研究按技能選擇相關座標系，分段擬合 TP-HMM，預測時把各段串接。這是其中一種模仿學習做法。
+模仿學習~Imitation learning~透過專家示範學習如何行動；技能分段~Skill segmentation~把連續動作按階段切開，便於對齊和學習；任務參數~TP · Task parameter~這裡指與任務物體等相關的參考座標系；任務參數化高斯混合模型~TP-GMM~從多個參考座標系描述動作分布；任務參數化隱藏式馬可夫模型~TP-HMM~在參考座標中描述動作並考量狀態轉移；回授控制~Feedback control~量出目前和目標的差距，再據此修正動作
+用桌上兩個杯子做示範|把空杯從桌面移到杯墊，做三次，每次改變速度。記下接近、抓取、移動、放下的分界。再移動杯墊，找出哪一段應改用杯墊當參考。
+示範速度不同時，怎麼比較夾爪軌跡？|先對齊每次的對應技能，再比同一階段|直接取每次第 3 秒|將紅綠藍視為三種動作|0|同一秒未必代表同一技能。圖中的三種顏色是座標方向，不能當作分群結果。
+ops|作業研究與最佳化|兩個讀頭輪流掃描，怎麼排才合理？|6|opt,signals
+最佳化先說清楚可以改什麼、希望什麼變好、哪些條件不能違反。資料模型能預測尖峰時間，排程模型則協助決定資源怎麼分。
+把口語需求寫成選擇|假設每分鐘能安排 12 個時段，每一段只能開一台讀頭，兩側至少各掃 4 次。A 箱很常用，可以給 A 八次、B 四次，但要留意 B 是否會連續太久沒被檢查。次數相同，順序不同也會改變等待時間。
+挑一種方法前先定義代價|若成本和限制能寫成線性關係，可用線性規劃。當決策只能是整數或開關，要加上整數條件。路徑規劃處理先去哪裡，排程處理何時由誰執行。小問題可以先列舉可行方案，拿平均和最差等待時間一起比較。
+決策變數~Decision variable~可以由你決定的項目，例如各時段啟動哪台設備；目標函數~Objective~用數字表示要降低或增加的結果；限制條件~Constraint~每個可行方案都必須遵守的條件；可行解~Feasible solution~滿足所有必要條件的安排，不保證最優；啟發式方法~Heuristic~在有限時間內找可用方案，通常不保證全域最佳
+排 12 個時段|比較六次 A 接六次 B，和 A、B 交錯各六次。假設循環播放，算出 B 最長要隔幾個時段才會再輪到。
+每邊至少四次、合計十二次，哪個分配可行？|A 九次 B 三次|A 八次 B 四次|A 七次 B 六次|1|八加四剛好十二，兩邊都至少四次。符合限制後才能再比較等待時間。
+factory|智慧製造與物流|工廠怎麼知道哪張訂單卡住了？|6|mes,iot
+辦公室知道訂單和交期，現場知道哪台機器在跑，倉庫知道料在哪。要回答交不交得出來，得讓三方能用同一批號或工單對到彼此。
+追一批衣服從訂單到出貨|ERP 建立需求與資源計畫，MES 記錄裁切、縫製及檢查進度，WMS 記錄儲位和揀貨。RFID 可以提供進出站的觀測。若站點漏讀，系統需要補查流程，不能只憑少一筆就認定貨品遺失。
+從看得見，到改得好|儀表板顯示等候時間，先找出排隊最久的環節，再到現場驗證是產能、缺料或資料延遲。若建立持續由現場資料更新的虛擬模型，可進一步試算換班和增加工作站的影響。模型的結果仍要用實際產出驗證。
+企業資源規劃~ERP~整合訂單、採購、財務和資源規劃；製造執行系統~MES~追蹤工單在現場的實際執行與品質；倉儲管理系統~WMS~管理庫存、儲位、揀貨和出貨；數位孿生~Digital twin~與實體設備或流程保持資料連結的虛擬表示；瓶頸~Bottleneck~限制整體產出能力的環節
+把兩個箱子想成小倉庫|列出入庫、移位、拿出、退回四種事件。每種各寫「誰記錄、哪裡能查、缺紀錄如何核對」。把入庫速度和找貨速度分開量。
+揀貨人員想確認某批衣服目前放在哪個儲位，優先查哪一類系統？|財務總帳|設備保養紀錄|WMS 的儲位與移動紀錄|2|儲位與移動屬於倉儲管理。若帳實不符，再核對現場與讀取事件。
+product|從原型到第一個產品|多花一筆設備費，真的能更快找到衣服嗎？|6|design,rfid
+把目標從「做一個 RFID 系統」改寫成「讓人不用補登就知道先開哪個箱子」。這樣你就能拿紙本清單、碰箱查詢和自動判箱做公平比較。
+先驗證最大的未知數|如果只是清單不方便，索引貼紙可能就夠。若使用者常忘記更新，測試重點才是零操作換箱。先用十件衣服看單箱能不能穩定讀到，再擴到兩箱。能讀到單件只是概念驗證，還要讓使用者真的找一次、記錄耗時和開錯箱數。
+設計一次可以失敗的測試|示範門檻為 30 次獨立換箱中，至少 27 次在 30 秒內正確，過程中 0 次報錯箱，其餘可以保持待確認。先用另一批資料調好規則，再開始驗收。即使 30 次都沒錯，也不足以保證日後永不出錯。另測箱外、離線、同款、折疊等邊界情境。
+概念驗證~PoC~測一個關鍵技術假設是否可行；最小可行產品~MVP~讓目標使用者完整走過核心流程，據此學習；基準方案~Baseline~用現行做法或簡單規則作為對照；驗收條件~Acceptance criteria~事前寫明何種情況算成功、失敗或待確認；總持有成本~TCO~把設備、耗材、維護與人力時間一起計入
+寫下繼續投入的條件|量五次原本找衣的時間，再測五次難度相近的原型任務，交替順序。記錄建檔和維護時間。最後寫下什麼結果會讓你放棄自動判箱，改做低成本查詢。
+30 次換箱中有 29 次準時正確，另一次曾報錯箱，是否達到本章門檻？|未達到，曾報錯箱違反獨立條件|達到，正確數超過 27|看平均時間就好|0|兩個條件都必須達到。錯誤引導開箱的代價可能比暫緩判斷更高。
+</script>
+<script>
+'use strict';
+
+const sources={
+ cs:['Harvard CS50｜資訊工程','https://cs50.harvard.edu/x/'],
+ linear:['MIT｜線性代數','https://ocw.mit.edu/courses/res-18-010-a-2020-vision-of-linear-algebra-spring-2020/'],
+ stats:['Penn State｜鐘形曲線','https://online.stat.psu.edu/stat100/Lesson04'],
+ python:['Python｜資料結構','https://docs.python.org/3/tutorial/datastructures.html'],
+ sqlite:['SQLite｜資料庫引擎','https://www.sqlite.org/about.html'],
+ circuit:['MIT｜電子與量測','https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/'],
+ asml:['ASML｜晶片製造','https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made'],
+ signals:['MIT｜訊號與系統','https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/'],
+ rfid:['GS1｜RFID 如何運作','https://support.gs1.org/support/solutions/articles/43000734380-how-does-an-rfid-system-work-'],
+ range:['GS1｜標籤讀取範圍','https://support.gs1.org/support/solutions/articles/43000734166-what-is-the-read-range-for-a-typical-rfid-tag-'],
+ nfc:['NFC Forum｜標籤與手機','https://nfc-forum.org/product-showcase/nfc-tools-for-ios-and-android/'],
+ ble:['Bluetooth SIG｜低功耗藍牙','https://www.bluetooth.com/bluetooth-le-primer/'],
+ uwb:['FiRa｜超寬頻測距','https://www.firaconsortium.org/discover/how-uwb-works'],
+ iot:['AWS｜物聯網','https://aws.amazon.com/what-is/iot/'],
+ ml:['Google｜認識機器學習','https://developers.google.com/machine-learning/intro-to-ml/what-is-ml'],
+ gmm:['scikit-learn｜混合模型','https://scikit-learn.org/stable/modules/mixture.html'],
+ hmm:['hmmlearn｜隱藏式馬可夫模型','https://hmmlearn.readthedocs.io/en/stable/tutorial.html'],
+ cluster:['scikit-learn｜分群比較','https://scikit-learn.org/stable/modules/clustering.html'],
+ network:['Google｜神經網路','https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers'],
+ vision:['AWS｜電腦視覺','https://aws.amazon.com/what-is/computer-vision/'],
+ llm:['Google｜語言模型與 Transformer','https://developers.google.com/machine-learning/crash-course/llm/transformers'],
+ tapas:['von Hartz 等｜TAPAS-GMM 圖 3、4','https://arxiv.org/pdf/2407.13432#page=3'],
+ robot:['MIT｜機器人操作','https://manipulation.csail.mit.edu/intro.html'],
+ opt:['Google OR-Tools｜路徑規劃','https://developers.google.com/optimization/routing'],
+ mes:['IBM｜製造執行系統','https://www.ibm.com/think/topics/mes-system'],
+ design:['IxDF｜原型測試','https://public-media.interaction-design.org/pdf/Prototyping-to-Test.pdf']
+};
+const domains=['跨域入門','數學與統計','電腦與軟體','電子與通訊','人工智慧','視覺與機器人','工業與產品'];
+const hints=['','量出變化，才能判斷差異。從兩個讀頭的數字開始，把表格變成能看懂的圖。','從一筆衣標編號開始，追到手機畫面。認識硬體、程式和資料庫各自負責的工作。','電波怎麼變成一筆紀錄？從晶片和天線，走到無線辨識與物聯網。','從簡單規則出發，再看機器怎麼從例子裡學。想讀懂高斯混合模型，可直接讀第 13 章。','看懂相機提供什麼線索，再試著讓機械手臂學會拿杯子。','把需求轉成能測的指標，驗證一套新系統能不能省下時間。'];
+const levels=['未接觸','待理解','初步理解','能夠解釋','已掌握','能實作'];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),dlg=$('#dlg'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=i=>String(i).padStart(2,'0');
+const icons={
+map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15', build:'M14 6l5-4 3 3-4 5-4 1-7 10a2 2 0 01-4-3l9-8zM3 3l5 1 2 3-3 3-3-2zM15 14l6 6-2 2-6-6',book:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',note:'M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M10 8h6m-6 4h5',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',moon:'M20 15A9 9 0 019 3a9.2 9.2 0 1011 12Z',sun:'M17 12a5 5 0 11-10 0 5 5 0 1110 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',go:'M4 12h16m-6-6 6 6-6 6',right:'M9 5l7 7-7 7',ok:'M4 12l5 5L20 6',mark:'M4 15L16 3l5 5L9 20H4zM3 21h18M7 12l5 5',star:'M6 3h12v18l-6-4-6 4Z',
+1:'M3 20h18M4 20V4M6 16C9 15 9 6 13 6s4 9 8 10M13 17v-2m0-3v-2',
+2:'M2 4h20v14H2zM8 21h8m-4-3v3M9 8l-3 3 3 3m6-6 3 3-3 3',
+3:'M4 5a11 11 0 0 0 0 14M7 8a6 6 0 0 0 0 8M17 8a6 6 0 0 1 0 8M20 5a11 11 0 0 1 0 14M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 14v7',
+4:'M10 5a2 2 0 1 1 4 0 2 2 0 1 1-4 0M2 17a2 2 0 1 1 4 0 2 2 0 1 1-4 0M18 17a2 2 0 1 1 4 0 2 2 0 1 1-4 0M10 13a2 2 0 1 1 4 0 2 2 0 1 1-4 0M5 15l6-8m2 0 6 8m-13 2h12M6 16l4-2m4 0 4 2m-6-5V7',
+5:'M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM12 7V3m-2 0h4M7 12v2m10-2v2m-7 3h4',
+6:'M2 20V9l7 4V8l6 4 1-9h4l2 17zM6 16h1m4 0h1m4 0h1'
+};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+const lines=$('#curriculum').textContent.trim().split(/\r?\n/),chapters=[],terms=[];
+for(let i=0;i<lines.length;i+=7){
+ const [id,name,question,area,refs]=lines[i].split('|'),idx=chapters.length;
+ const c={id,name,question,idx,area:+area,refs:refs.split(','),lead:lines[i+1],parts:[lines[i+2].split('|'),lines[i+3].split('|')],mission:lines[i+5].split('|'),quiz:lines[i+6].split('|'),full:lines.slice(i,i+7).join(' ').toLowerCase()};
+ c.terms=lines[i+4].split('；').map(row=>{const [cn,en,def]=row.split('~'),t={id:id+'-'+en.split(' · ')[0],cn,en,def,c};terms.push(t);return t});chapters.push(c);
+}
+const find=id=>chapters.find(c=>c.id===id),termFor=id=>terms.find(t=>t.id===id),key='jt.techroom.reader.v1';
+let db={theme:'light',last:'intro',level:{},answers:{},marks:{},saved:{},notes:{},tasks:{},trials:[],words:{}},marking=false,noticeTimer,observer,area=0,localOK=true;
+function tell(t){const d=$('#toast');clearTimeout(noticeTimer);d.hidden=false;d.textContent=t;noticeTimer=setTimeout(()=>d.hidden=true,3100)}
+function clean(o){
+ const out={theme:o.theme==='dark'?'dark':'light',last:find(o.last)?.id||'intro'};
+ for(const k of ['level','answers','marks','saved','notes','tasks','words']){
+  out[k]={};for(const [id,val] of Object.entries(o[k]||{})){
+   if(!find(id.split('-')[0]))continue;
+   if(k==='level'||k==='answers'){if(Number.isInteger(val)&&val>=0&&val<=(k==='answers'?2:5))out[k][id]=val}
+   else if(k==='notes'||k==='marks'){if(typeof val==='string')out[k][id]=val}
+   else if(val===true)out[k][id]=true;
+  }
+ }
+ out.trials=Array.isArray(o.trials)?o.trials.filter(t=>t&&['A','B'].includes(t.real)&&['A','B','?'].includes(t.guess)&&Number.isFinite(t.sec)&&t.sec>=0&&typeof t.error==='boolean').map(t=>({real:t.real,guess:t.guess,sec:t.sec,error:t.error||t.guess!=='?'&&t.real!==t.guess})):[];
+ return out;
+}
+try{const s=localStorage.getItem(key);if(s)db=clean(JSON.parse(s))}catch{localOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));localOK=true}catch{localOK=false;tell('瀏覽器無法儲存，請至「我的學習」匯出備份。')}}
+const count=()=>chapters.filter(c=>db.level[c.id]>=4).length;
+const url=c=>'#read/'+c.id, ref=k=>`<a target="_blank" rel="noopener noreferrer" class="src" href="${sources[k][1]}">${sources[k][0]}</a>`;
+function headers(route){
+ document.documentElement.classList.toggle('dark',db.theme==='dark');
+ $('.nav').innerHTML=[['home','map','科技地圖'],['build','build','做產品'],['words','book','名詞庫'],['mine','note','我的學習']].map(([r,k,title])=>`<a class="tab ${r===route?'active':''}" href="#${r}">${icon(k)}${title}</a>`).join('');
+ $('.tools').innerHTML=`<button class="btn searchbtn" data-do="search" aria-label="搜尋全站">${icon('search')}<span>搜尋概念</span><kbd>/</kbd></button><button class="iconbtn" data-do="theme" aria-label="切換深淺色">${icon(db.theme==='dark'?'sun':'moon')}</button>`
+}
+const lesson=c=>`<a href="${url(c)}" class="lesson"><span class="mono">${num(c.idx)}</span>${c.name}${db.level[c.id]>=4?icon('ok').replace('class="ic','class="ic ok'):icon('right')}</a>`;
+function banner(en,title,summary,controls=''){return `<div class="intro flex"><div><div class="eyebrow">${en}</div><h1>${title}</h1><p>${summary}</p></div>${controls}</div>`}
+function chip(){
+ const layers=[['#214fba','#0c358c','#163e9a'],['#95c9ff','#548dea','#3d72d8'],['#397afa','#1e52c3','#1944a0']];
+ return `<svg class="core" viewBox="0 0 240 238" role="img" aria-label="各領域匯集到一個智慧產品，圖示為分層晶片"><defs><linearGradient id="cap" x2="1" y2=".7"><stop stop-color="#71afff"/><stop offset="1" stop-color="#164fdb"/></linearGradient></defs>
+ <path d="M9 151l111-58 111 58-111 62Z" fill="var(--grid)" opacity=".6"/>
+ ${layers.map(([a,b,c],i)=>`<g transform="translate(0 ${64-32*i})"><path d="M19 74L120 20 221 74 120 130Z" fill="${i===2?'url(#cap)':a}" stroke="#96c5ff" stroke-width="1.5"/><path d="M19 74v13l101 56v-13Z" fill="${b}"/><path d="M221 74v13l-101 56v-13Z" fill="${c}"/>${Array.from({length:10},(_,j)=>`<path stroke="#bbddff" stroke-width="2" d="M${26+9*j} ${80+5*j}v8M${214-9*j} ${80+5*j}v8"/>`).join('')}</g>`).join('')}
+ <g stroke="#e2f2ff" fill="none"><path d="M44 74l76-41 76 41-76 42Z" stroke-dasharray="2 3"/><path d="M62 74l58-31 58 31-58 32z" fill="#184cd2" stroke-width="1.5"/><path d="M93 74l27-14 27 14-27 14ZM95 81l25 13 25-13M95 88l25 13 25-13" stroke-width="3" stroke-linejoin="round"/></g></svg>`
+}
+function home(){
+ const resume=find(db.last)||chapters[0];
+ main.innerHTML=banner('FIELD GUIDE　/　01 — 06','科技與工程地圖','探索六個領域，從「外套放在哪一箱」開始做出第一個產品。',`<div class="actions"><a class="btn primary" href="${url(resume)}">${resume.idx?'繼續第 '+num(resume.idx)+' 章':'從第 00 章開始'}${icon('go')}</a><a class="btn" href="#build">試做 RFID 原型</a></div>`)+
+ `<div class="homegrid"><div class="homeleft"><section class="surface"><div class="flex head"><h2>探索六大領域</h2><button class="link" data-area="0">顯示全部章節</button></div>
+ <div class="board"><div class="stage"><svg aria-hidden="true" class="wires" viewBox="0 0 700 350" preserveAspectRatio="none">
+ ${[0,1].map(x=>`<g transform="${x?'translate(700 0) scale(-1 1)':''}" fill="none" stroke="var(--sky)" stroke-width="1.7"><path d="M207 63H255L323 131V218L255 286H207M217 175H306M190 80H249L304 135M207 270H249L310 209M216 163H240L255 148H300M218 188H240L256 203H300"/><g fill="var(--blue)" stroke="var(--paper)" stroke-width="2"><circle cx="255" cy="63" r="4.5"/><circle cx="240" cy="175" r="4.5"/><circle cx="255" cy="286" r="4.5"/></g></g>`).join('')}</svg>
+ ${chip()}${domains.slice(1).map((d,i)=>`<button class="node" data-area="${i+1}" aria-pressed="false" style="${i<3?'left':'right'}:3%;top:${[18,50,82][i%3]}%">${icon(i+1)}<span><b>${d}</b><small>${['向量・機率','程式・資料庫','晶片・RFID','ML・生成模型','辨識・控制','最佳化・驗證'][i]}</small></span></button>`).join('')}</div></div>
+ <div id="mapfoot" class="flex mapfoot" aria-live="polite"></div></section>
+ <div class="surface road"><div><small class="mono">PAPER GUIDE　/　01</small><h3>讀懂機械手臂的示範圖</h3><p>從高斯分布讀到動作分段，弄懂論文裡的橢圓和虛線。</p></div><a class="btn" href="#read/gmm">GMM</a><a class="btn" href="#read/robot">圖 3、4 ${icon('go')}</a></div>
+ </div><section class="surface toc" id="toc"><div class="head flex"><h2>章節目錄</h2><a class="small" href="#mine">已掌握 ${count()} / ${chapters.length} 章</a></div><div id="list"></div></section></div>`;
+ filterArea(0)
+}
+function filterArea(n){
+ area=n;all('.node').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.area===n));
+ const rows=chapters.filter(c=>!n||c.area===n);
+ $('#mapfoot').innerHTML=`<div><b>${n?domains[n]+'　·　'+rows.length+' 章':'還不熟悉工程領域？'}</b>${n?hints[n]:'點選地圖上的領域來篩選目錄，或從一件外套的資料旅程開始。'}</div><a href="${url(rows[0])}">讀第 ${num(rows[0].idx)} 章 →</a>`;
+ $('#list').innerHTML=domains.map((d,i)=>{const a=rows.filter(c=>c.area===i);return a.length?`<h3>${d}</h3>${a.map(lesson).join('')}`:''}).join('')+(n?'<div class="pad"><button class="link" data-area="0">← 回到完整目錄</button></div>':'')
+}
+
+const isG=id=>id==='gmm'||id==='stats',hasLab=id=>isG(id)||['rfid','robot','product','radio'].includes(id);
+function experiment(id){
+ if(isG(id))return `<figure class="lab"><h3 style="margin:0">兩群位置，哪一群比較像？</h3>
+ <figcaption>教學模擬　·　假設夾爪偏左和偏右的機會各半，中心分別在 −6、+6 公分。</figcaption>
+ <svg id="bell" role="img" aria-label="兩個加權常態分布與它們相加的密度" viewBox="0 0 510 220"></svg>
+ <div class="pair"><label>這次位置　<output id="gx"></output><input id="x" type="range" min="-12" max="12" step=".5" value="-2"></label><label>共同標準差　<output id="gs"></output><input id="s" type="range" min="1.5" max="9" step=".5" value="4"></label></div>
+ <div class="result" id="gresult" aria-live="polite"></div><p class="small">實線是兩個成分加總的機率密度，曲線下的面積才對應區間機率。先把位置拉到 0，再固定在 −2 並加大標準差，看看兩群的歸屬機率怎麼靠近。</p></figure>`;
+ if(id==='robot')return `<figure class="lab"><h3 style="margin:0">同一個時刻，正在做同一件事嗎？</h3><figcaption>兩次模擬示範，皆長 10 秒。底下的色帶用同一套分段名稱。</figcaption><div id="tracks"></div><label>原始時間　<output id="tm"></output><input id="moment" type="range" min="0" max="9.9" value="3.5" step=".1"></label><div class="result" id="match" aria-live="polite"></div><p class="small">對齊時，先找出相同階段，再比較各自到達這個階段幾成的位置。這裡用線性比例示意，沒有重跑論文的模型。</p></figure>`;
+ if(id==='product')return `<p>用真實試驗填寫。每列代表一次新換箱，第一次正確顯示之前若報過別箱，仍要勾選「曾報錯」。未確定就選待確認，填入觀察了幾秒。</p>
+ <form class="lab" id="trialForm"><div class="actions"><label>真實位置 <select id="real"><option>A</option><option>B</option></select></label><label>最後顯示 <select id="guess"><option value="?">待確認</option><option>A</option><option>B</option></select></label><label>秒數 <input class="form" style="width:95px" type="number" id="sec" min="0" step="any" required placeholder="秒"></label></div><div class="flex actions" style="margin-top:12px"><label><input type="checkbox" id="mistake"> 過程曾報錯箱</label><button class="btn primary">加入這次結果</button></div><div class="result" id="outcome" aria-live="polite"></div><div class="flex actions" style="margin-top:12px"><button class="link" type="button" data-do="undo">撤回最後一筆</button><button class="link" type="button" data-do="csv">匯出完整紀錄 CSV</button></div></form>`;
+ return `<figure class="lab"><h3 style="margin:0">六個時間窗，一件外套</h3><figcaption>模擬讀取，每窗各掃 10 輪。按下方紀錄可在「偏 A、偏 B、兩側強、兩側弱、離線」間輪替。</figcaption>
+ <div class="timeline" id="times"></div><label>至少連續幾窗一致才更新？　<output id="numwin"></output><input type="range" min="1" max="3" step="1" id="win" value="2"></label>
+ <div class="result" id="rfout" aria-live="polite"></div><button data-do="restart" class="link">還原示範資料</button><p class="small">示範規則為一側至少 7 次且另一側最多 3 次，才算偏向該側。模糊或離線即清空連續計數。這些門檻用於練習，需用實際資料另行校正。</p></figure>`;
+}
+function bell(){
+ const x=+$('#x').value,s=+$('#s').value,g=(a,m)=>.5*Math.exp(-.5*((a-m)/s)**2)/(Math.sqrt(2*Math.PI)*s),xs=v=>55+(v+20)*10.6,ys=v=>175-v*1030;
+ const a=v=>g(v,-6),b=v=>g(v,6),total=v=>a(v)+b(v),p=a(x)/total(x),line=f=>Array.from({length:241},(_,i)=>{const v=i/6-20;return (i?'L':'M')+xs(v).toFixed(2)+' '+ys(f(v)).toFixed(2)}).join('');
+ $('#gx').value=x+' cm';$('#gs').value=s+' cm';
+ $('#bell').innerHTML=`<g fill="var(--mut)" font-size="15"><text x="5" y="19">密度</text>${[0,.05,.10].map(v=>`<path d="M55 ${ys(v)}H479" stroke="var(--grid)"/><text x="43" y="${ys(v)+5}" text-anchor="end">${v}</text>`).join('')}${[-18,-12,-6,0,6,12,18].map(v=>`<text x="${xs(v)}" y="196" text-anchor="middle">${v}</text>`).join('')}<text x="268" y="217" text-anchor="middle">夾爪位置（公分）</text></g>${[a,b].map((f,i)=>`<path d="${line(f)}L479 175H55Z" fill="${i?'#ea9425':'#347bea'}" opacity=".2"/><path d="${line(f)}" stroke="${i?'#cf7711':'#367ced'}" stroke-width="2" stroke-dasharray="5 3" fill="none"/><text x="${xs(i?6:-6)}" y="23" text-anchor="middle" fill="var(--body)" font-size="16">${i?'右群':'左群'}</text>`).join('')}<path d="${line(total)}" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M${xs(x)} 30V175" stroke="var(--ink)" stroke-dasharray="2 3"/><circle cx="${xs(x)}" cy="${ys(total(x))}" r="5" fill="var(--blue)"/>`;
+ $('#gresult').innerHTML=`這次的歸屬機率　<b>左群 ${(100*p).toFixed(1)}%　右群 ${(100*(1-p)).toFixed(1)}%</b>`
+}
+let sequence=[0,0,1,0,1,1];
+function bins(){
+ const patterns=['9 / 1','1 / 8','8 / 8','1 / 1','— / 0'],names=['偏 A','偏 B','兩側強','兩側弱','A 離線'],limit=+$('#win').value;
+ $('#numwin').value=limit+' 窗';let prev=-1,run=0;
+ const arr=sequence.map((v,i)=>{run=v>1?0:v===prev?run+1:1;prev=v;return v===4?'離線':run>=limit?(v?'B':'A'):'待確認'});
+ $('#times').innerHTML=sequence.map((v,i)=>`<button data-time="${i}" aria-label="第 ${i+1} 窗，${names[v]}，點擊改變讀取狀態"><small>${i+1}</small><span>${patterns[v]}</span>${names[v]}</button>`).join('');
+ $('#rfout').innerHTML=`<small>各窗的判斷結果（讀取次數依 A / B 排列）</small><br><b>${arr.join(' → ')}</b>`
+}
+function tracks(){
+ const t=+$('#moment').value,names=['接近','抓取','移動','放下'],dur=[[2,2,4,2],[4,2,2,2]],colors=['#215aca','#147477','#7354b3','#a55425'];
+ const at=(a,t)=>{let j=0;while(j<3&&t>=a[j])t-=a[j++];return [j,t/a[j]]},[i,u]=at(dur[0],t),[j]=at(dur[1],t),other=dur[1].slice(0,i).reduce((s,x)=>s+x,0)+u*dur[1][i];
+ $('#tm').value=t.toFixed(1)+' 秒';$('#tracks').innerHTML=dur.map((a,k)=>`<div class="track" style="position:relative">${a.map((d,n)=>`<span style="background:${colors[n]};flex:${d}">${names[n]}</span>`).join('')}<i style="position:absolute;height:120%;top:-10%;left:${t*10}%;width:2px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)"></i></div>`).join('');
+ $('#match').innerHTML=`此時第一遍在<b>${names[i]}</b>，第二遍在<b>${names[j]}</b>。按技能對齊後，第一遍的 ${t.toFixed(1)} 秒應對照第二遍約 <b>${other.toFixed(1)} 秒</b>。`
+}
+function outcome(){
+ const a=db.trials.slice(-30),n=a.length,wrong=a.filter(t=>t.error).length,pass=a.filter(t=>!t.error&&t.real===t.guess&&t.sec<=30).length,late=a.filter(t=>!t.error&&t.guess!=='?'&&t.sec>30).length;
+ const s=n<30?'還需 '+(30-n)+' 次':pass>=27&&!wrong&&!late?'達到本輪示範門檻':'本輪未達示範門檻';
+ $('#outcome').innerHTML=`<b>最近 ${n} / 30 次　·　${s}</b><br>準時正確 ${pass}　曾錯箱 ${wrong}　待確認 ${n-pass-wrong-late}　逾時才正確 ${late}<br><small>共 ${db.trials.length} 筆，依最近 30 筆計算。${n?'最新一筆　真實 '+a.at(-1).real+' → 顯示 '+a.at(-1).guess+'，'+a.at(-1).sec+' 秒。':''}</small>`;
+}
+function initLab(id){
+ if(isG(id)){bell();$('#x').oninput=$('#s').oninput=bell}
+ if(['rfid','radio'].includes(id)){sequence=[0,0,1,0,1,1];bins();$('#win').oninput=bins}
+ if(id==='robot'){tracks();$('#moment').oninput=tracks}
+ if(id==='product'){outcome();$('#trialForm').onsubmit=e=>{e.preventDefault();const real=$('#real').value,guess=$('#guess').value,sec=+$('#sec').value;db.trials.push({real,guess,sec,error:$('#mistake').checked||guess!=='?'&&real!==guess});save();outcome();$('#sec').value='';$('#mistake').checked=false;$('#guess').value='?'}}
+}
+
+
+let current=null;
+const sect=(key,label,body)=>`<section class="sec" id="${key}"><div class="upper">${label}</div>${body}</section>`;
+const paragraph=(c,n,s,cls='')=>`<p class="${cls} ${db.marks[c.id+'-'+n]===s?'marked':''}" data-p="${c.id}-${n}">${esc(s)}</p>`;
+const wordRow=t=>`<div class="termrow"><button data-term="${esc(t.id)}" class="termname">${db.words[t.id]?'★ ':''}${esc(t.cn)}<small>${esc(t.en)}</small></button><div>${esc(t.def)}</div></div>`;
+const levelControl=c=>`<label>理解程度　<select id="level">${levels.map((s,i)=>`<option value="${i}" ${i===(db.level[c.id]||0)?'selected':''}>${s}</option>`).join('')}</select></label>`;
+const linkTo=id=>{const c=find(id);return `<a class="btn" href="${url(c)}">${num(c.idx)}　${c.name}${icon('go')}</a>`};
+function quiz(c){
+ const a=db.answers[c.id],q=c.quiz,k=+q[4],done=a!==undefined;
+ $('#test').innerHTML=`<h3>${q[0]}</h3>${q.slice(1,4).map((x,i)=>`<button class="choice ${done?(i===k?'yes':i===a?'no':''):''}" data-answer="${i}" aria-pressed="${a===i}" ${done?'disabled':''}><span class="mono">${'ABC'[i]}</span><span>${x}${i===a?'　（你的選擇）':''}</span></button>`).join('')}
+ ${done?`<div class="note" role="status"><b class="${a===k?'yes':'no'}">${a===k?'答對了':'再想一下，正解是 '+ 'ABC'[k]}</b><p>${q[5]}</p><button data-do="retry" class="link">再做一次</button></div>`:''}`
+}
+const related={intro:['ai','rfid','product'],gmm:['stats','ml','robot'],robot:['vision','gmm','ops'],rfid:['radio','iot','product'],product:['rfid','data','ml'],ai:['ml','vision','gen'],stats:['math','gmm','ml']};
+function read(c){
+ current=c;db.last=c.id;save();
+ const prev=chapters[c.idx-1],next=chapters[c.idx+1],lab=hasLab(c.id),saved=!!db.saved[c.id];
+ const jumps=[['base','觀念'],['compare','名詞'],...(lab?[['lab',c.id==='product'?'實測':'模擬']]:[]),['apply','實作'],['check','自測'],['refs','來源']];
+ const more=(related[c.id]||chapters.filter(d=>d!==c&&d.area===c.area).map(d=>d.id)).map(find);
+ main.innerHTML=`<div class="crumb"><a href="#home">科技地圖</a> / <a href="#home/${c.area}">${domains[c.area]}</a> / <span>第 ${num(c.idx)} 章</span></div>
+ <div class="readhero"><div class="eyebrow">CHAPTER ${num(c.idx)}　·　${domains[c.area]}</div><h1>${c.name}</h1><p>${c.question}</p>
+ <div class="actions"><button class="btn" data-do="mark" aria-pressed="false">${icon('mark')}畫重點</button><button class="btn" data-do="star" aria-pressed="${saved}">${icon('star')}${saved?'已收藏':'收藏本章'}</button><a class="btn" href="${url(c)}/apply" data-jump="apply">${icon('note')}寫筆記</a><span class="pill">${levels[db.level[c.id]||0]}</span></div></div>
+ <nav class="jumper" aria-label="章內導覽">${jumps.map(([id,n])=>`<a href="${url(c)}/${id}" data-jump="${id}">${n}</a>`).join('')}</nav>
+ <div class="layout"><article class="surface sheet">
+ ${sect('base','核心觀念',paragraph(c,0,c.lead,'lead')+c.parts.map(([h,p],i)=>`<h3>${h}</h3>${paragraph(c,i+1,p)}`).join('')+contextBox(c))}
+ ${sect('compare','名詞比較',`<h2>這幾個詞有什麼差別？</h2><p class="small">點中英文名稱可收藏到名詞庫。</p><div id="termList">${c.terms.map(wordRow).join('')}</div>`)}
+ ${lab?sect('lab',c.id==='product'?'換箱實測紀錄':'動手試試',experiment(c.id)):''}
+ ${sect('apply','產品練習',`<h2>${c.mission[0]}</h2>${paragraph(c,3,c.mission[1])}<label for="myNote"><b>我的筆記</b></label><textarea id="myNote" placeholder="用自己的話記下想法、實驗結果或還不懂的地方…">${esc(db.notes[c.id])}</textarea><small id="stored">只存在這個瀏覽器，可在「我的學習」備份。</small>`)}
+ ${sect('check','觀念自測',`<div id="test"></div><div class="flex learn actions">${levelControl(c)}<a href="#mine">檢視進度 →</a></div><p class="small">由你自己確認程度。「已掌握」與「能實作」才計入完成章數。</p>`)}
+ ${sect('refs','延伸閱讀',`<div class="sources">${c.refs.map(ref).join('')}</div><div class="actions" style="margin-top:20px">${more.map(d=>linkTo(d.id)).join('')}</div>`)}
+ </article>
+ <aside class="side surface"><span class="mono">CHAPTER ${num(c.idx)}</span><h3>接著讀</h3>${more.map(lesson).join('')}<hr class="rule"><a class="btn" href="#build">${icon('build')}回到做產品路線</a><a class="btn" href="#home">${icon('map')}查看完整目錄</a></aside></div>
+ <div class="switch flex">${prev?`<a href="${url(prev)}">← ${num(prev.idx)}　${prev.name}</a>`:'<a href="#home">← 科技地圖</a>'}${next?`<a href="${url(next)}">${num(next.idx)}　${next.name} →</a>`:'<a href="#build">回到做產品路線 →</a>'}</div>`;
+ $('#level').onchange=e=>{db.level[c.id]=+e.target.value;save();$('.readhero .pill').textContent=levels[+e.target.value];if(localOK)tell('理解程度已儲存')};
+ $('#myNote').oninput=e=>{db.notes[c.id]=e.target.value;save();$('#stored').textContent=localOK?'已儲存在此瀏覽器。':'無法儲存，請先匯出備份。'};
+ quiz(c);if(lab)initLab(c.id);
+}
+function contextBox(c){
+ const table={
+ intro:[['學科','哪一大群人在研究？','電機、資工、工業工程'],['子領域','在解哪類問題？','通訊、電腦視覺、作業研究'],['任務','今天具體要做什麼？','辨識衣標、判箱、安排讀取順序'],['工具和方法','有什麼解法？','RFID、規則、GMM'],['產品','對人有什麼用？','少開幾個箱子，快一點找到衣服']],
+ ai:[['人工智慧 AI','大領域','也包含人寫好的推理規則'],['機器學習 ML','AI 的一個分支','從樣本學規律'],['深度學習 DL','ML 的一類方法','用多層神經網路學特徵'],['電腦視覺 CV','跨領域的研究方向','從影像理解場景，可用深度學習或傳統影像處理'],['影像辨識','視覺中的任務','判別照片裡是哪類物件'],['GMM','統計模型','從資料估計混合分布，可用於非監督式分群'],['RFID','無線識別技術','讀取標籤，資料可以再交給 ML']],
+ gmm:[['平均值 μ','中心','橢圓落在哪裡'],['共變異數 Σ','形狀','沿哪個方向較分散'],['混合權重 π','比例','各成分在整體裡占多少'],['歸屬機率','觀測後的判斷','已知這筆數據，哪個成分較可能產生它']],
+ robot:[['影像編碼','DINO','讓不同畫面中的特徵有機會互相對應'],['分段','Skill segmentation','找出每一段技能的起訖'],['座標系','TP selection','找出應相對哪個物件描述動作'],['狀態','TP-HMM fitting','估計狀態轉移與座標中的觀測分布'],['串接','HMM cascading','依任務順序接續各段技能']],
+ rfid:[['掃 QR Code','要看見標籤','便宜，移動時需主動掃描'],['碰 NFC','近距離互動','碰箱可開清單，仍得維護內容'],['被動式 UHF RFID','可批量讀取','需要相容讀取器，兩箱靠近可能都讀到'],['藍牙信標','週期廣播','常見款需供電，強度受遮蔽影響'],['超寬頻 UWB','測距','精細定位需要相容硬體與部署']]
+ }[c.id];
+ const expanded={
+ intro:`<h3>把這六塊放回工程全貌</h3><p>數學和自然科學提供工具。工程師則要在成本、時間和可靠度的限制下，做出能工作的東西。以智慧衣櫃為例，機械工程管門軸和承重，材料與化工關心衣標能否反覆水洗，電機處理電波和供電，資工設計程式，工業工程安排盤點和驗收。若擴大成整座倉庫，還會碰到土木結構與環境工程。</p><p>首頁選出和智慧產品最相關的六個入口。想先分清 AI、ML、視覺與通訊，可以直接看<a href="#read/ai">第 11 章的分類表</a>。</p>`,
+ gmm:`<h3>一次觀測怎麼分給兩群？</h3><p>假設兩個群本來各占一半。某個位置在左群的密度是右群的四倍，在這個模型裡，它屬於左群的機率就是 4 ÷（4 ＋ 1）＝ 80%。如果左群原本只占兩成，比例要先乘上各群權重，結果變成（4 × 0.2）÷（4 × 0.2 ＋ 1 × 0.8）＝ 50%。</p><p>看示範圖時，先分清「每個點比較像哪一群」和「下一步會做什麼」。前者可以用 GMM，後者還要考慮狀態的順序。到<a href="#read/robot/lab">第 17 章拖曳時間軸</a>，試試兩次示範的第三秒有什麼不同。</p>`,
+ robot:`<h3>跟著圖讀一次「變異」</h3><p>想像每次杯子都放在不同位置。從桌角量，夾爪抓到杯子時的位置很分散。改從杯子中心量，夾爪可能每次都停在差不多的地方，橢圓就會變窄。這能提示哪個座標系值得參考。橢圓大小本身無法告訴你這段技能叫什麼。</p>`
+ }[c.id]||'';
+ return table?`<div class="note"><h3 style="margin-top:0">${c.id==='intro'?'五個層次，從學科看到產品':'放在一起看'}</h3>${table.map(([a,b,z])=>`<div class="termrow"><b>${a}<small style="display:block">${b}</small></b><span>${z}</span></div>`).join('')}</div>`+expanded:''
+}
+
+
+const plan=[
+ ['intro','定義找衣服的問題','先用紙畫兩個箱子。請朋友藏一件外套，計時你花多久找到，記下開錯幾次箱。','留下五次原本的找衣時間'],
+ ['rfid','選擇你願意做的動作','比較掃碼、碰箱和自動辨識。若需要移動衣服時完全不用補登，試試模擬器裡兩箱同時讀到同一件衣服時會怎樣。','寫下選用或排除每個方案的原因'],
+ ['data','用紙做一套查詢系統','替十件衣服各取一個編號，在表格記下時間、編號、哪個讀頭讀到、次數和真實箱位。把真實箱位遮住，再讓人試著判箱。','完成十件衣物清單與一筆換箱紀錄'],
+ ['software','畫出手機會顯示什麼','畫三張畫面，分別表示「剛在 B 箱讀到」「兩箱都有訊號」「讀頭離線，最後在 A 箱讀到」。請朋友用這三張紙選擇下一步。','讓一人試用並修正誤解'],
+ ['radio','把跨箱誤讀找出來','借到設備後，先做單箱、再做相鄰兩箱。固定十件衣物，每次只換一個條件，比較箱距、衣標方向和衣物折疊的影響。','分開記錄漏讀、跨箱讀取和離線'],
+ ['iot','試做一段完整流程','接上實際讀取器後，讓讀取紀錄經過判斷規則，再顯示在查詢頁。拔掉網路測一次，核對手機是否仍誤報為即時結果。','用一件外套走完讀取到查詢'],
+ ['product','用新資料驗收','先凍結規則和門檻。用新的換箱順序做 30 次測試，也比較找衣時間。未達目標時先判斷是讀取、傳輸、演算法還是畫面出了問題。','記下是否要繼續投入和原因']
+];
+function build(){
+ main.innerHTML=banner('PROJECT　/　01','做一個找得到衣服的系統','先用紙和兩個箱子試做。前四步不需要讀取器，後三步再接設備。',`<a class="btn primary" href="#read/product/lab">換箱實測表　${db.trials.length} 筆 ${icon('go')}</a>`)+
+ `<div class="layout"><article class="surface sheet"><div class="sec"><div class="upper">第一個產品</div><h2>移動外套之後，手機能告訴我先開哪個箱子嗎？</h2><p>先確認十件衣服在 A、B 兩箱間的變化。讀取器給你的是一次觀測，畫面還要告訴人這個位置有多新、什麼時候該再確認。</p><div class="progress"><i id="bar"></i></div><small id="built"></small></div>
+ ${plan.map(([id,h,s,t],i)=>`<section class="sec"><div class="upper">STEP ${num(i+1)}　·　${i<4?'紙上原型':'設備測試'}</div><h2>${h}</h2><p>${s}</p><div class="actions">${linkTo(id)}${hasLab(id)?`<a class="link" href="#read/${id}/lab">${id==='product'?'填寫實測表':'操作模擬'} →</a>`:''}</div><div class="note"><label><input type="checkbox" data-task="${id}" ${db.tasks[id]?'checked':''}>　${t}</label></div></section>`).join('')}
+ <section class="sec"><div class="upper">下一階段</div><h2>做過原型，再補理工基礎</h2><p>兩個讀頭的紀錄怎麼變成一個點？先讀向量和統計。想知道為何漏讀，再讀電路與晶片。等有真實箱位資料，再拿模型和簡單規則比較。</p><div class="actions">${['math','stats','circuits','chip','ml','gmm'].map(linkTo).join('')}</div></section></article>
+ <aside class="side surface"><span class="mono">TOOLKIT</span><h3>試做工具</h3><a href="#read/rfid/lab">六個時間窗模擬器 →</a><a href="#read/product/lab">換箱實測表 →</a><a href="#mine">筆記與備份 →</a><hr class="rule"><small>用範例資料練習判斷，再把實際量測填入實測表。學習室本身不會連線到讀取器。</small></aside></div>`;projectProgress()
+}
+function projectProgress(){
+ const n=plan.filter(([id])=>db.tasks[id]).length;
+ $('#bar').style.width=100*n/plan.length+'%';$('#built').textContent=`已完成 ${n} / ${plan.length} 項實作`
+}
+let category=-1;
+function words(fav=false){
+ category=fav?-2:-1;
+ main.innerHTML=banner('GLOSSARY　/　INDEX','中英名詞庫',`共 ${terms.length} 個詞條。點名稱看出處、收藏，或回到原章節。`)+
+ `<div class="surface pad"><input class="form" type="search" id="dict" aria-label="搜尋名詞" placeholder="輸入中文、縮寫或英文，例如 高斯、GMM、RFID"><div class="actions filter">${['全部','已收藏',...domains].map((s,i)=>`<button class="btn" data-cat="${i===0?-1:i===1?-2:i-2}">${s}</button>`).join('')}</div><div id="results"></div></div>`;
+ $('#dict').oninput=listWords;listWords()
+}
+function listWords(){
+ const q=$('#dict').value.trim().toLowerCase(),t=terms.filter(t=>(category===-1||(category===-2?db.words[t.id]:t.c.area===category))&&[t.en,t.cn,t.def].join(' ').toLowerCase().includes(q));
+ all('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cat===category));
+ $('#results').innerHTML=`<p class="small">${t.length} 筆結果</p>`+t.map(wordRow).join('')+(t.length?'':'試試其他關鍵字或切換到「全部」。')
+}
+function dialog(title,body){
+ $('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=body;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+}
+function define(t){
+ dialog(t.cn,`<div class="mono">${esc(t.en)}</div><p class="note">${esc(t.def)}</p><div class="actions"><button class="btn" data-fav="${esc(t.id)}" aria-pressed="${!!db.words[t.id]}">${icon('star')}${db.words[t.id]?'已收藏':'收藏名詞'}</button><a href="${url(t.c)}/compare">第 ${num(t.c.idx)} 章　${t.c.name} →</a></div>`)
+}
+function search(){
+ dialog('搜尋全站',`<input type="search" aria-label="搜尋章節與名詞" placeholder="輸入關鍵字，例如 高斯、機器人、RFID" class="form" id="q"><div id="hits"></div>`);
+ const box=$('#q');box.focus();box.oninput=()=>{
+ const q=box.value.trim().toLowerCase(),set=q?chapters.filter(c=>c.full.includes(q)||domains[c.area].includes(q)):['intro','rfid','gmm','robot','product'].map(find);
+ const hits=q?terms.filter(t=>(t.cn+' '+t.en).toLowerCase().includes(q)):[];
+ $('#hits').innerHTML=`<p class="small" style="margin-top:15px">${q?'符合的章節':'常用章節'}　${set.length}</p>`+set.map(c=>`<a href="${url(c)}" class="hit">${num(c.idx)}　${c.name}<small>${c.question}</small></a>`).join('')+(hits.length?'<h3 style="margin:15px 0">名詞</h3>':'')+hits.map(wordRow).join('')+(set.length?'':'試試較短的關鍵字。')
+ };box.oninput()
+}
+
+
+function mine(){
+ const mastered=count(),a=chapters.filter(c=>db.answers[c.id]!==undefined),err=a.filter(c=>db.answers[c.id]!==+c.quiz[4]),starred=chapters.filter(c=>db.saved[c.id]),favs=terms.filter(t=>db.words[t.id]);
+ const journal=chapters.map(c=>{
+ const lines=Object.entries(db.marks).filter(([k,v])=>k.startsWith(c.id+'-')&&v);
+ const n=db.notes[c.id]?.trim();return lines.length||n?`<section class="sec"><a href="${url(c)}/apply">${num(c.idx)}　${c.name} →</a>${lines.map(([k,p])=>`<p class="marked">${esc(p)}</p>`).join('')}${n?`<div class="note text">${esc(n)}</div>`:''}</section>`:''
+ }).join('');
+ main.innerHTML=banner('MY DESK　/　PROGRESS','我的學習','進度、筆記與實測只保存在這個瀏覽器。換裝置或清除網站資料前請匯出備份。',`<div class="actions"><button class="btn primary" data-do="export">匯出備份</button><button class="btn" data-do="import">匯入備份</button><input id="restore" type="file" accept=".json" hidden></div>`)+
+ `${localOK?'':'<p class="no">瀏覽器目前無法儲存資料，離開前請先匯出。</p>'}<section class="cards">
+ <div class="surface pad"><div class="eyebrow">章節進度</div><h2>已掌握 ${mastered} / ${chapters.length} 章</h2><div class="progress"><i style="width:${100*mastered/chapters.length}%"></i></div><p class="small">完成 ${a.length} 道自測，最近一次作答中有 ${err.length} 題答錯。</p><a href="${url(find(db.last))}">繼續讀　${find(db.last).name} →</a></div>
+ <div class="surface pad"><div class="eyebrow">專案進度</div><h2>已做 ${plan.filter(([id])=>db.tasks[id]).length} / ${plan.length} 項實作</h2><p>換箱實測表有 ${db.trials.length} 筆紀錄。</p><div class="actions"><a href="#build">回到做產品 →</a><a href="#read/product/lab">檢視實測 →</a></div></div>
+ <div class="surface pad"><div class="eyebrow">我的收藏</div><h2>${starred.length} 章　·　${favs.length} 個名詞</h2><a href="#words/fav">打開收藏名詞 →</a>${starred.map(lesson).join('')}</div></section>
+ <div class="layout learn"><div class="surface sheet"><section class="sec"><h2>錯題複習</h2>${err.map(c=>`<a class="hit" href="${url(c)}/check">${c.quiz[0]}<small>${c.name}　·　點進章節再做一次</small></a>`).join('')||'<p>目前沒有待複習的錯題。</p>'}</section>
+ <section class="sec"><h2>重點與筆記</h2>${journal||'<p>在章首開啟「畫重點」，再點選段落。實作區可寫下自己的筆記。</p>'}</section></div>
+ <div class="surface pad"><h3>各章理解程度</h3>${chapters.map(c=>`<a class="hit" href="${url(c)}/check">${num(c.idx)}　${c.name}<small>${levels[db.level[c.id]||0]}</small></a>`).join('')}</div></div>`;
+ $('#restore').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+   const o=JSON.parse(await f.text());if(o.app!==key||!o.data?.level||!o.data.notes||!Array.isArray(o.data.trials))throw Error();
+   const next=clean(o.data);
+   if(confirm(`備份中有 ${Object.values(next.notes).filter(Boolean).length} 章筆記、${next.trials.length} 筆實測。確定用備份取代目前的學習紀錄嗎？`)){db=next;save();route();if(localOK)tell('已匯入備份')}
+  }catch{tell('請選取由本學習室匯出的 JSON 備份。')}
+ }
+}
+function bibliography(){
+ main.innerHTML=banner('ABOUT　/　RESOURCES','來源與更新','以找衣服的例子串起六個領域。這是學習順序，跨領域的方法可能出現在多章。')+
+ `<div class="surface sheet"><section class="sec"><h2>如何使用這份教材</h2><p>想建立全貌先讀第 00、11 章。想看懂機械手臂示範，從第 02、13 章讀到第 15、17 章。想做自己的產品，直接依照「做產品」的順序練習。</p><p>各章是入門導讀。模擬圖、衣物案例、練習門檻均為教學設計，實際效果需現場量測。論文圖解對照 TAPAS-GMM 原文圖 3 和圖 4。</p><div class="actions">${linkTo('intro')}${linkTo('robot')}<a class="btn" href="#build">做產品</a></div></section>
+ <section class="sec"><h2>持續增修教材</h2><p>教材和互動工具集中在一份 HTML。維護者可在 GitHub 開啟原始檔，搜尋 curriculum，修改教材區的對應段落。新增章節時複製一組七行資料貼在末尾，使用新的小寫英文代碼，沿用既有領域編號和來源代碼。第七行的正解以 0、1、2 對應 A、B、C。格式說明寫在教材區上方。</p><p>保留舊章節代碼，讓書籤與筆記能持續對應。修改後先在瀏覽器打開測試，更新頁尾日期，再提交到 main，由 GitHub Pages 部署。備份檔包含私人筆記，請留在自己的裝置。</p>
+ <div class="sources"><a class="src" href="https://github.com/xax89/business-notes/blob/main/tech-lab.html" target="_blank" rel="noopener">GitHub 原始檔</a></div></section>
+ <section class="sec"><h2>各章參考來源</h2>${chapters.map(c=>`<h3><a href="${url(c)}">${num(c.idx)}　${c.name}</a></h3><div class="sources">${c.refs.map(ref).join('')}</div>`).join('')}</section></div>`
+}
+function download(filename,type,s){
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)
+}
+function jump(id){
+ const el=document.getElementById(id);if(el?.classList.contains('sec'))el.scrollIntoView({block:'start'})
+}
+function active(){
+ if(!current)return;
+ const a=all('.jumper a'),cut=$('.jumper').getBoundingClientRect().bottom+55;
+ let pick=a.filter(b=>document.getElementById(b.dataset.jump).getBoundingClientRect().top<cut).pop()||a[0];
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)pick=a.at(-1);
+ a.forEach(b=>b.classList.toggle('active',b===pick))
+}
+function route(){
+ if(dlg.open)dlg.close();marking=false;current=null;main.classList.remove('marking');
+ const [r,id,section]=location.hash.slice(1).split('/');
+ headers(['words','mine','build','sources'].includes(r)?r:'home');
+ if(r==='read'&&find(id))read(find(id));
+ else if(r==='words')words(id==='fav');
+ else if(r==='build')build();
+ else if(r==='mine')mine();
+ else if(r==='sources')bibliography();
+ else{home();if(+id>0&&domains[+id])filterArea(+id)}
+ document.title=$('h1').textContent+'｜JT 科技學習室';
+ main.focus({preventScroll:true});window.scrollTo(0,0);
+ if(current&&section)jump(section);
+ active()
+}
+document.addEventListener('change',e=>{const id=e.target.dataset.task;if(id){db.tasks[id]=e.target.checked;save();projectProgress()}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!dlg.open&&!e.target.matches('input,textarea,select')){e.preventDefault();search()}
+ if(marking&&e.key==='Escape'&&!dlg.open)$('[data-do="mark"]').click();
+ if(marking&&e.target.dataset.p&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+  if(dlg.open)dlg.close();
+  if(a.dataset.jump){e.preventDefault();history.replaceState(null,'',a.hash);jump(a.dataset.jump);active();return}
+  if(a.hash===location.hash){e.preventDefault();route()}return
+ }
+ const b=e.target.closest('button,[data-p]');if(!b)return;
+ const d=b.dataset,c=current;
+ if(b.id==='close'){dlg.close();return}
+ if(d.p&&marking){
+  if(b.classList.toggle('marked'))db.marks[d.p]=b.textContent;else delete db.marks[d.p];
+  b.setAttribute('aria-pressed',b.classList.contains('marked'));save();return
+ }
+ if(d.area!==undefined){
+  const n=+d.area===area?0:+d.area;filterArea(n);history.replaceState(null,'',n?'#home/'+n:'#home');
+  if(matchMedia('(max-width:700px)').matches)$('#toc').scrollIntoView();else if($('#toc').getBoundingClientRect().top<70)window.scrollTo(0,0);return
+ }
+ if(d.cat!==undefined){category=+d.cat;listWords();return}
+ if(d.term){define(termFor(d.term));return}
+ if(d.fav){db.words[d.fav]=!db.words[d.fav];save();define(termFor(d.fav));if($('#dict'))listWords();if(c)$('#termList').innerHTML=c.terms.map(wordRow).join('');return}
+ if(d.answer!==undefined){db.answers[c.id]=+d.answer;save();quiz(c);return}
+ if(d.time!==undefined){sequence[d.time]=(sequence[d.time]+1)%5;bins();$('[data-time="'+d.time+'"]').focus({preventScroll:true});return}
+ switch(d.do){
+ case 'theme':db.theme=db.theme==='dark'?'light':'dark';save();headers($('.tab.active')?.hash.slice(1));break;
+ case 'search':search();break;
+ case 'mark':
+  marking=!marking;b.setAttribute('aria-pressed',marking);b.innerHTML=icon('mark')+(marking?'結束畫重點':'畫重點');main.classList.toggle('marking',marking);
+  all('[data-p]').forEach(p=>{if(marking){p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-pressed',p.classList.contains('marked'))}else ['tabindex','role','aria-pressed'].forEach(k=>p.removeAttribute(k))});
+  tell(marking?'點核心觀念或實作段落畫重點，再點一次可取消。':'已結束畫重點');break;
+ case 'star':db.saved[c.id]=!db.saved[c.id];b.setAttribute('aria-pressed',db.saved[c.id]);b.innerHTML=icon('star')+(db.saved[c.id]?'已收藏':'收藏本章');save();break;
+ case 'retry':delete db.answers[c.id];save();quiz(c);break;
+ case 'restart':sequence=[0,0,1,0,1,1];$('#win').value=2;bins();break;
+ case 'undo':if(db.trials.length){db.trials.pop();save();outcome()}else tell('尚無紀錄');break;
+ case 'csv':download('JT-RFID.csv','text/csv;charset=utf-8','\uFEFF次序,真實位置,最後顯示,秒數,曾錯箱\r\n'+db.trials.map((t,i)=>[i+1,t.real,t.guess==='?'?'待確認':t.guess,t.sec,t.error?'是':'否'].join(',')).join('\r\n'));break;
+ case 'export':download('JT-tech-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify({app:key,data:db},null,2));break;
+ case 'import':$('#restore').click();break;
+ }
+});
+window.addEventListener('hashchange',route);window.addEventListener('scroll',active,{passive:true});route();
+</script>
+</body>
+</html>
